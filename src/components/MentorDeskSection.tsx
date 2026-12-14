@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { CalendarPlus, CheckCircle2, Clock, Plus, Sparkles, X } from 'lucide-react';
 import type { Booking, Member, SkillCategory, SkillLevel } from '../types/skillswap.ts';
 import { AnimatedHeading } from './motion/AnimatedHeading.tsx';
@@ -8,6 +9,7 @@ import { SectionTransition } from './motion/SectionTransition.tsx';
 import { SmoothCounter } from './motion/SmoothCounter.tsx';
 import { GlassPanel } from './ui/GlassPanel.tsx';
 import { MemberAvatar } from './ui/MemberAvatar.tsx';
+import { SPRING_SNAPPY } from '../lib/motionConfig.ts';
 
 interface SlotOption {
   label: string;
@@ -79,6 +81,7 @@ export function MentorDeskSection({
   onCreateOffer,
   onCompleteBooking,
 }: MentorDeskSectionProps) {
+  const prefersReduced = Boolean(useReducedMotion());
   const presetSlots = useMemo(() => buildPresetSlots(), []);
 
   const [title, setTitle] = useState('');
@@ -156,38 +159,33 @@ export function MentorDeskSection({
   return (
     <SectionTransition
       id="mentor-desk"
-      className="relative bg-[#10091F] text-white py-20 sm:py-28 px-4 sm:px-6 lg:px-10 overflow-hidden"
+      className="relative bg-[#FAFBE3] text-[#1A1A1A] py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-[#D8D8C7]"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[-10%] w-[640px] h-[440px] rounded-full bg-[#8456D8]/16 blur-[140px]"
-      />
-
-      <div className="relative z-10 mx-auto max-w-[1320px]">
+      <div className="mx-auto max-w-[1320px]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <ScrollReveal yOffset={14}>
-              <p className="text-sm text-[#B69BFF] mb-3">04. Mentor Desk</p>
+              <p className="text-sm font-medium text-[#639085] mb-3">04. Mentor Desk</p>
             </ScrollReveal>
             <AnimatedHeading
               as="h2"
               text="Publish new offers and complete incoming sessions."
-              className="text-[clamp(2rem,3.6vw,3.15rem)] font-light leading-[1.08] tracking-tight text-white max-w-2xl"
+              className="text-[clamp(2.2rem,3.8vw,3.35rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#1A1A1A] max-w-2xl"
             />
           </div>
 
           <ScrollReveal yOffset={14}>
-            <div className="liquid-glass-dark rounded-2xl px-4 sm:px-5 py-3.5 flex items-center gap-5 sm:gap-6">
+            <div className="wispr-card rounded-2xl px-4 sm:px-5 py-3.5 flex items-center gap-5 sm:gap-6">
               <div>
-                <div className="text-xs text-white/60">Mentor Earnings</div>
-                <div className="text-xl sm:text-2xl font-medium text-emerald-300">
+                <div className="text-xs text-[#639085]">Mentor Earnings</div>
+                <div className="text-xl sm:text-2xl font-medium text-[#024F45]">
                   <SmoothCounter value={activeMember?.earnedCredits ?? 0} suffix=" CR" />
                 </div>
               </div>
-              <span aria-hidden="true" className="h-8 w-px bg-white/15" />
+              <span aria-hidden="true" className="h-8 w-px bg-[#D8D8C7]" />
               <div>
-                <div className="text-xs text-white/60">Pending Sessions</div>
-                <div className="text-xl sm:text-2xl font-medium text-[#D6C6FF]">
+                <div className="text-xs text-[#639085]">Pending Sessions</div>
+                <div className="text-xl sm:text-2xl font-medium text-[#1A1A1A]">
                   <SmoothCounter value={upcomingCount} />
                 </div>
               </div>
@@ -195,26 +193,26 @@ export function MentorDeskSection({
           </ScrollReveal>
         </div>
 
-        {/* Split-Layout Dashboard */}
+        {/* Split-Layout Editorial Dashboard */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left: Create Offer Form */}
           <ScrollReveal yOffset={20} className="lg:col-span-6">
-            <GlassPanel variant="dark" className="p-5 sm:p-8">
+            <GlassPanel variant="white" className="p-5 sm:p-8">
               <div className="flex items-center justify-between gap-3 mb-6">
                 <div>
-                  <h3 className="font-display text-xl font-normal text-white">
+                  <h3 className="font-display text-2xl font-normal text-[#1A1A1A]">
                     Create Skill Offer
                   </h3>
-                  <p className="text-xs text-white/60 mt-1">
+                  <p className="text-xs text-[#639085] mt-1">
                     Publishing as {activeMember?.name ?? 'Member'} (ID {activeMember?.enrolmentId})
                   </p>
                 </div>
-                <Sparkles className="w-5 h-5 text-[#B69BFF] shrink-0" />
+                <Sparkles className="w-5 h-5 text-[#024F45] shrink-0" />
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="offer-title" className="block text-xs text-white/75 mb-1.5">
+                  <label htmlFor="offer-title" className="block text-xs font-medium text-[#1A1A1A] mb-1.5">
                     Skill Title
                   </label>
                   <input
@@ -224,13 +222,13 @@ export function MentorDeskSection({
                     minLength={4}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="e.g., Motion Systems & Layout Transitions"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/6 border border-white/14 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#B69BFF]"
+                    placeholder="e.g., Editorial Typography & Layout Systems"
+                    className="w-full px-4 py-2.5 rounded-xl wispr-input text-sm placeholder:text-[#639085]/70"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="offer-desc" className="block text-xs text-white/75 mb-1.5">
+                  <label htmlFor="offer-desc" className="block text-xs font-medium text-[#1A1A1A] mb-1.5">
                     Session Outline
                   </label>
                   <textarea
@@ -241,20 +239,20 @@ export function MentorDeskSection({
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="What practical workflow, critique, or code review will learners take away?"
-                    className="w-full px-4 py-2.5 rounded-xl bg-white/6 border border-white/14 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#B69BFF] resize-none"
+                    className="w-full px-4 py-2.5 rounded-xl wispr-input text-sm placeholder:text-[#639085]/70 resize-none"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="offer-cat" className="block text-xs text-white/75 mb-1.5">
+                    <label htmlFor="offer-cat" className="block text-xs font-medium text-[#1A1A1A] mb-1.5">
                       Category
                     </label>
                     <select
                       id="offer-cat"
                       value={category}
                       onChange={(e) => setCategory(e.target.value as SkillCategory)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#1C1233] border border-white/14 text-sm text-white focus:outline-none focus:border-[#B69BFF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl wispr-input text-sm"
                     >
                       {CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
@@ -265,14 +263,14 @@ export function MentorDeskSection({
                   </div>
 
                   <div>
-                    <label htmlFor="offer-lvl" className="block text-xs text-white/75 mb-1.5">
+                    <label htmlFor="offer-lvl" className="block text-xs font-medium text-[#1A1A1A] mb-1.5">
                       Skill Level
                     </label>
                     <select
                       id="offer-lvl"
                       value={level}
                       onChange={(e) => setLevel(e.target.value as SkillLevel)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#1C1233] border border-white/14 text-sm text-white focus:outline-none focus:border-[#B69BFF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl wispr-input text-sm"
                     >
                       {LEVELS.map((lvl) => (
                         <option key={lvl} value={lvl}>
@@ -285,7 +283,7 @@ export function MentorDeskSection({
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="offer-dur" className="block text-xs text-white/75 mb-1.5">
+                    <label htmlFor="offer-dur" className="block text-xs font-medium text-[#1A1A1A] mb-1.5">
                       Duration (minutes)
                     </label>
                     <input
@@ -296,12 +294,12 @@ export function MentorDeskSection({
                       step={5}
                       value={durationMinutes}
                       onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/6 border border-white/14 font-mono-tabular text-sm text-white focus:outline-none focus:border-[#B69BFF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl wispr-input font-mono-tabular text-sm"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="offer-credits" className="block text-xs text-white/75 mb-1.5">
+                    <label htmlFor="offer-credits" className="block text-xs font-medium text-[#1A1A1A] mb-1.5">
                       Credit Cost (1–5 CR)
                     </label>
                     <input
@@ -312,16 +310,16 @@ export function MentorDeskSection({
                       step={1}
                       value={creditPrice}
                       onChange={(e) => setCreditPrice(Number(e.target.value))}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/6 border border-white/14 font-mono-tabular text-sm text-white focus:outline-none focus:border-[#B69BFF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl wispr-input font-mono-tabular text-sm"
                     />
                   </div>
                 </div>
 
                 {/* Future Time-Slot Selector */}
                 <div>
-                  <div className="flex items-center justify-between text-xs text-white/75 mb-2">
+                  <div className="flex items-center justify-between text-xs font-medium text-[#1A1A1A] mb-2">
                     <span className="inline-flex items-center gap-1.5">
-                      <CalendarPlus className="w-3.5 h-3.5 text-[#B69BFF]" />
+                      <CalendarPlus className="w-3.5 h-3.5 text-[#024F45]" />
                       <span>Future Time Slots ({selectedSlots.length}/6)</span>
                     </span>
                   </div>
@@ -336,8 +334,8 @@ export function MentorDeskSection({
                           onClick={() => toggleSlot(slot)}
                           className={`px-3 py-2 rounded-xl text-left text-xs border transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#8456D8]/30 border-[#B69BFF] text-white'
-                              : 'bg-white/5 border-white/10 text-white/65 hover:bg-white/10'
+                              ? 'bg-[#024F45] border-[#024F45] text-[#FEFFEB]'
+                              : 'bg-[#FAFBE3] border-[#D8D8C7] text-[#4F5753] hover:text-[#1A1A1A] hover:border-[#639085]'
                           }`}
                         >
                           {slot.label}
@@ -353,20 +351,23 @@ export function MentorDeskSection({
                       aria-label="Custom future slot date and time"
                       value={customDateTime}
                       onChange={(e) => setCustomDateTime(e.target.value)}
-                      className="flex-1 px-3 py-2 rounded-xl bg-white/6 border border-white/12 text-xs text-white focus:outline-none focus:border-[#B69BFF] [color-scheme:dark]"
+                      className="flex-1 px-3 py-2 rounded-xl wispr-input text-xs"
                     />
-                    <button
+                    <motion.button
                       type="button"
                       onClick={addCustomSlot}
-                      className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/18 text-xs font-medium text-white inline-flex items-center justify-center gap-1 cursor-pointer shrink-0"
+                      whileHover={prefersReduced ? undefined : { y: -1 }}
+                      whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+                      transition={SPRING_SNAPPY}
+                      className="px-3.5 py-2 rounded-xl bg-[#FAFBE3] hover:bg-[#F0F2D4] border border-[#D8D8C7] text-xs font-medium text-[#024F45] inline-flex items-center justify-center gap-1 cursor-pointer shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Slot</span>
-                    </button>
+                    </motion.button>
                   </div>
 
                   {slotNotice && (
-                    <p className="mt-1.5 text-xs text-amber-300">{slotNotice}</p>
+                    <p className="mt-1.5 text-xs text-amber-800 font-medium">{slotNotice}</p>
                   )}
 
                   {selectedSlots.some((s) => !presetSlots.some((p) => p.isoTime === s.isoTime)) && (
@@ -378,7 +379,7 @@ export function MentorDeskSection({
                             key={custom.isoTime}
                             type="button"
                             onClick={() => toggleSlot(custom)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#8456D8]/30 border border-[#B69BFF]/50 text-xs text-white cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#024F45] text-xs text-[#FEFFEB] cursor-pointer"
                           >
                             <span>{custom.label}</span>
                             <X className="w-3 h-3" />
@@ -388,40 +389,43 @@ export function MentorDeskSection({
                   )}
                 </div>
 
-                <button
+                <motion.button
                   type="submit"
                   disabled={isSubmitting || selectedSlots.length === 0}
-                  className="w-full mt-2 py-3 px-5 rounded-xl bg-gradient-to-r from-[#8456D8] to-[#8878EF] text-white text-sm font-medium hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50"
+                  whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.01 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                  transition={SPRING_SNAPPY}
+                  className="wispr-btn-sheen w-full mt-2 py-3 px-5 rounded-xl bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB] text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 shadow-[0_12px_24px_-12px_rgba(2,79,69,0.5)]"
                 >
                   {isSubmitting ? 'Publishing skill offer...' : 'Publish Skill Offer'}
-                </button>
+                </motion.button>
               </form>
             </GlassPanel>
           </ScrollReveal>
 
           {/* Right: Incoming Bookings & Completion Action */}
           <ScrollReveal yOffset={20} delay={0.08} className="lg:col-span-6">
-            <div className="rounded-[24px] bg-[#1C1233]/90 border border-white/12 overflow-hidden">
-              <div className="px-4 sm:px-6 py-5 border-b border-white/10 flex items-center justify-between gap-3">
+            <div className="wispr-card rounded-[22px] overflow-hidden">
+              <div className="px-4 sm:px-6 py-5 border-b border-[#D8D8C7] flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-display text-xl font-normal text-white">
+                  <h3 className="font-display text-2xl font-normal text-[#1A1A1A]">
                     Incoming Bookings
                   </h3>
-                  <p className="text-xs text-white/55 mt-0.5">
+                  <p className="text-xs text-[#639085] mt-0.5">
                     Complete mentoring sessions once started to earn credits
                   </p>
                 </div>
-                <span className="font-mono-tabular text-xs text-[#B69BFF] shrink-0">
+                <span className="font-mono-tabular text-xs font-medium text-[#024F45] shrink-0">
                   {mentorBookings.length} total
                 </span>
               </div>
 
               {mentorBookings.length === 0 ? (
-                <div className="p-8 sm:p-10 text-center text-sm text-white/60">
+                <div className="p-8 sm:p-10 text-center text-sm text-[#4F5753]">
                   No incoming learner bookings yet for {activeMember?.name ?? 'this member'}. Switch to Elena Vance to test completion or publish a new offer.
                 </div>
               ) : (
-                <div className="divide-y divide-white/8">
+                <div className="divide-y divide-[#D8D8C7]/70">
                   {mentorBookings.map((booking) => {
                     const isUpcoming = booking.status === 'upcoming';
                     const hasStarted = Date.now() >= Date.parse(booking.slotIsoTime);
@@ -429,21 +433,23 @@ export function MentorDeskSection({
                     return (
                       <div
                         key={booking.id}
-                        className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+                        className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FEFFEB] transition-colors"
                       >
                         <div className="space-y-2 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 text-xs">
-                            <span className="font-mono-tabular text-[#D2C2FF]">{booking.id}</span>
-                            <span aria-hidden="true" className="text-white/30">·</span>
+                            <span className="font-mono-tabular font-semibold text-[#024F45]">
+                              {booking.id}
+                            </span>
+                            <span aria-hidden="true" className="text-[#D8D8C7]">·</span>
                             <span
                               className={
                                 booking.status === 'completed'
-                                  ? 'text-emerald-300'
+                                  ? 'text-[#024F45] font-medium'
                                   : booking.status === 'cancelled'
-                                    ? 'text-rose-300'
+                                    ? 'text-[#4F5753]'
                                     : hasStarted
-                                      ? 'text-emerald-300'
-                                      : 'text-[#B69BFF]'
+                                      ? 'text-[#024F45] font-medium'
+                                      : 'text-[#639085] font-medium'
                               }
                             >
                               {booking.status === 'completed'
@@ -456,36 +462,39 @@ export function MentorDeskSection({
                             </span>
                           </div>
 
-                          <div className="font-display text-lg text-white line-clamp-2 sm:truncate">
+                          <div className="font-display text-xl text-[#1A1A1A] line-clamp-2 sm:truncate">
                             {booking.offerTitle}
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-white/65">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#4F5753]">
                             <div className="flex items-center gap-2">
                               <MemberAvatar
                                 name={booking.learnerName}
                                 avatarUrl={booking.learnerAvatarUrl}
                                 size="sm"
-                                theme="dark"
+                                theme="light"
                               />
                               <span>Learner: {booking.learnerName}</span>
                             </div>
                             <span className="inline-flex items-center gap-1 font-mono-tabular">
-                              <Clock className="w-3.5 h-3.5 text-[#B69BFF]" />
+                              <Clock className="w-3.5 h-3.5 text-[#639085]" />
                               {booking.slotLabel}
                             </span>
                           </div>
                         </div>
 
                         <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                          <span className="font-mono-tabular text-base font-medium text-white">
+                          <span className="font-mono-tabular text-base font-semibold text-[#024F45]">
                             +{booking.credits} CR
                           </span>
 
                           {isUpcoming ? (
-                            <button
+                            <motion.button
                               type="button"
                               disabled={completingId === booking.id}
+                              whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.02 }}
+                              whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                              transition={SPRING_SNAPPY}
                               onClick={async () => {
                                 setCompletingId(booking.id);
                                 try {
@@ -494,15 +503,15 @@ export function MentorDeskSection({
                                   setCompletingId(null);
                                 }
                               }}
-                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-200 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                              className="wispr-btn-sheen inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB] text-xs font-medium transition-colors cursor-pointer disabled:opacity-50 whitespace-nowrap"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>
                                 {completingId === booking.id ? 'Completing...' : 'Mark Completed'}
                               </span>
-                            </button>
+                            </motion.button>
                           ) : (
-                            <span className="text-xs text-white/45">
+                            <span className="text-xs text-[#639085]">
                               {booking.status === 'completed' ? 'Credited to wallet' : 'Slot released'}
                             </span>
                           )}

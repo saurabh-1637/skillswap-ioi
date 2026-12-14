@@ -4,7 +4,7 @@ interface MemberAvatarProps {
   name: string;
   avatarUrl: string | null;
   size?: 'sm' | 'md' | 'lg';
-  theme?: 'dark' | 'light';
+  theme?: 'light' | 'forest';
 }
 
 function getInitials(name: string): string {
@@ -29,9 +29,9 @@ export function MemberAvatar({
         : 'w-10 h-10 text-xs';
 
   const fallbackPalette =
-    theme === 'dark'
-      ? 'bg-[#251844] text-[#E6DCFF] border border-white/15'
-      : 'bg-[#E5E2FB] text-[#352E6E] border border-white/80';
+    theme === 'forest'
+      ? 'bg-[#639085]/30 text-[#FEFFEB] border border-[#FEFFEB]/25'
+      : 'bg-[#EAF0EC] text-[#024F45] border border-[#D8D8C7]';
 
   if (avatarUrl && !failed) {
     return (
@@ -41,7 +41,7 @@ export function MemberAvatar({
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className={`${dims} rounded-full object-cover shrink-0 border ${
-          theme === 'dark' ? 'border-white/20' : 'border-white/90'
+          theme === 'forest' ? 'border-[#FEFFEB]/30' : 'border-[#D8D8C7]'
         }`}
       />
     );

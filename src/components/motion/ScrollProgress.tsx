@@ -12,10 +12,10 @@ export function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] pointer-events-none bg-transparent"
+      className="fixed top-0 left-0 right-0 z-50 h-[2.5px] pointer-events-none bg-transparent"
     >
       <motion.div
-        className="h-full w-full origin-left bg-gradient-to-r from-[#8456D8] via-[#B69BFF] to-[#8878EF]"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#024F45] via-[#639085] to-[#024F45]"
         style={{ scaleX: prefersReduced ? scrollYProgress : scaleX }}
       />
     </div>

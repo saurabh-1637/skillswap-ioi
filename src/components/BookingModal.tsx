@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { AlertCircle, Calendar, CheckCircle2, Clock, ShieldCheck, X } from 'lucide-react';
 import type { Booking, Member, SkillOffer } from '../types/skillswap.ts';
 import { MemberAvatar } from './ui/MemberAvatar.tsx';
-import { EDITORIAL_EASE } from '../lib/motionConfig.ts';
+import { EDITORIAL_EASE, SPRING_SNAPPY } from '../lib/motionConfig.ts';
 
 interface BookingModalProps {
   offer: SkillOffer | null;
@@ -42,7 +42,6 @@ export function BookingModal({
     ? Number.NaN
     : chosenStartMs + offer.durationMinutes * 60_000;
 
-  // Live pre-flight reflection of the backend booking validations
   const ruleNotSelf = offer.mentorId !== activeMember.id;
   const ruleActiveHasSlots = offer.isActive && offer.availableSlots > 0;
   const ruleSlotOpenAndFuture = Boolean(
@@ -83,28 +82,28 @@ export function BookingModal({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B0516]/75 backdrop-blur-md"
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#1A1A1A]/55 backdrop-blur-sm"
         onClick={onClose}
       >
         <motion.div
           role="dialog"
           aria-modal="true"
           aria-labelledby="booking-modal-title"
-          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.95, y: 12 }}
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.95, y: 8 }}
+          exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
           transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-xl rounded-[24px] sm:rounded-[28px] liquid-glass-dark bg-[#180E2E]/95 p-5 sm:p-7 text-white max-h-[90vh] overflow-y-auto"
+          className="w-full max-w-xl rounded-[24px] bg-[#FEFFEB] border border-[#D8D8C7] p-5 sm:p-7 text-[#1A1A1A] shadow-[0_28px_60px_-16px_rgba(2,79,69,0.28)] max-h-[90vh] overflow-y-auto"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <div className="text-xs text-[#B69BFF]">
+              <div className="text-xs font-medium text-[#639085]">
                 {offer.category} · {offer.level} · {offer.durationMinutes} min
               </div>
               <h3
                 id="booking-modal-title"
-                className="mt-1 font-display text-xl sm:text-2xl font-light text-white"
+                className="mt-1 font-display text-2xl sm:text-3xl font-normal text-[#1A1A1A]"
               >
                 {offer.title}
               </h3>
@@ -113,38 +112,40 @@ export function BookingModal({
               type="button"
               onClick={onClose}
               aria-label="Close booking dialog"
-              className="p-2 rounded-xl bg-white/8 hover:bg-white/15 text-white/75 hover:text-white cursor-pointer shrink-0"
+              className="p-2 rounded-xl bg-white hover:bg-[#FAFBE3] border border-[#D8D8C7] text-[#4F5753] hover:text-[#1A1A1A] cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Mentor & Price Summary */}
-          <div className="mt-5 flex items-center justify-between gap-4 p-4 rounded-2xl bg-white/6 border border-white/10">
+          <div className="mt-5 flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#D8D8C7]">
             <div className="flex items-center gap-3 min-w-0">
               <MemberAvatar
                 name={offer.mentorName}
                 avatarUrl={offer.mentorAvatarUrl}
                 size="md"
-                theme="dark"
+                theme="light"
               />
               <div className="min-w-0">
-                <div className="text-sm font-medium text-white truncate">{offer.mentorName}</div>
-                <div className="text-xs text-white/60 truncate">{offer.mentorRole}</div>
+                <div className="text-sm font-semibold text-[#1A1A1A] truncate">
+                  {offer.mentorName}
+                </div>
+                <div className="text-xs text-[#639085] truncate">{offer.mentorRole}</div>
               </div>
             </div>
             <div className="text-right shrink-0">
-              <div className="font-mono-tabular text-xl font-medium text-[#D6C6FF]">
+              <div className="font-mono-tabular text-xl font-semibold text-[#024F45]">
                 {offer.creditPrice} CR
               </div>
-              <div className="text-[11px] text-white/55">Held until completion</div>
+              <div className="text-[11px] text-[#639085]">Held until completion</div>
             </div>
           </div>
 
           {/* Time Slot Selector */}
           <div className="mt-6">
-            <div className="flex items-center gap-2 text-xs font-medium text-white/80 mb-3">
-              <Calendar className="w-3.5 h-3.5 text-[#B69BFF]" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#1A1A1A] mb-3">
+              <Calendar className="w-3.5 h-3.5 text-[#024F45]" />
               <span>Choose an available session slot</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -158,17 +159,25 @@ export function BookingModal({
                     type="button"
                     disabled={unavailable}
                     onClick={() => setSelectedSlotId(slot.id)}
-                    className={`p-3 rounded-xl text-left border transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                    className={`p-3 rounded-xl text-left border transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                       selected && !unavailable
-                        ? 'bg-[#8456D8]/30 border-[#B69BFF] text-white'
-                        : 'bg-white/5 border-white/12 text-white/80 hover:bg-white/10'
+                        ? 'bg-[#024F45] border-[#024F45] text-[#FEFFEB]'
+                        : 'bg-white border-[#D8D8C7] text-[#1A1A1A] hover:border-[#639085]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-medium truncate">{slot.label}</span>
-                      <Clock className="w-3.5 h-3.5 text-[#B69BFF] shrink-0" />
+                      <Clock
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          selected && !unavailable ? 'text-[#FEFFEB]/80' : 'text-[#639085]'
+                        }`}
+                      />
                     </div>
-                    <div className="mt-1 text-[11px] text-white/55">
+                    <div
+                      className={`mt-1 text-[11px] ${
+                        selected && !unavailable ? 'text-[#FEFFEB]/80' : 'text-[#639085]'
+                      }`}
+                    >
                       {slot.booked
                         ? 'Already booked'
                         : isPast
@@ -181,9 +190,9 @@ export function BookingModal({
             </div>
           </div>
 
-          {/* 5 Booking Validations Checklist */}
-          <div className="mt-6 p-4 rounded-2xl bg-[#110822]/80 border border-white/10">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#B69BFF] mb-3">
+          {/* Booking Validation Checks */}
+          <div className="mt-6 p-4 rounded-2xl bg-white border border-[#D8D8C7]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#024F45] mb-3">
               <ShieldCheck className="w-4 h-4" />
               <span>Booking Validation Checks</span>
             </div>
@@ -191,11 +200,11 @@ export function BookingModal({
               {rules.map((rule) => (
                 <div key={rule.label} className="flex items-center gap-2 text-xs">
                   {rule.passed ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#024F45] shrink-0" />
                   ) : (
-                    <AlertCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <AlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                   )}
-                  <span className={rule.passed ? 'text-white/80' : 'text-amber-300'}>
+                  <span className={rule.passed ? 'text-[#1A1A1A]' : 'text-amber-800 font-medium'}>
                     {rule.label}
                   </span>
                 </div>
@@ -206,36 +215,42 @@ export function BookingModal({
           {errorMessage && (
             <div
               role="alert"
-              className="mt-4 p-3.5 rounded-xl bg-rose-500/15 border border-rose-400/35 text-xs text-rose-200 flex items-start gap-2.5"
+              className="mt-4 p-3.5 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-800 flex items-start gap-2.5"
             >
-              <AlertCircle className="w-4 h-4 text-rose-300 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-rose-700 shrink-0 mt-0.5" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           {/* Actions */}
           <div className="mt-6 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3">
-            <button
+            <motion.button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-white/8 hover:bg-white/14 text-sm text-white/80 cursor-pointer"
+              whileHover={prefersReduced ? undefined : { y: -1 }}
+              whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+              transition={SPRING_SNAPPY}
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAFBE3] border border-[#D8D8C7] text-sm font-medium text-[#1A1A1A] cursor-pointer"
             >
               Cancel
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
               disabled={isSubmitting || !selectedSlotId}
+              whileHover={prefersReduced || isSubmitting ? undefined : { y: -1.5, scale: 1.015 }}
+              whileTap={prefersReduced || isSubmitting ? undefined : { scale: 0.97 }}
+              transition={SPRING_SNAPPY}
               onClick={() => onConfirmBook(offer.id, selectedSlotId)}
-              className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer disabled:opacity-50 ${
+              className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 ${
                 allChecksPass
-                  ? 'bg-gradient-to-r from-[#8456D8] to-[#8878EF] text-white hover:brightness-110'
-                  : 'bg-white/14 text-white/80 hover:bg-white/20'
+                  ? 'wispr-btn-sheen bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB]'
+                  : 'bg-[#D8D8C7] text-[#1A1A1A] hover:bg-[#C9C9B6]'
               }`}
             >
               {isSubmitting
                 ? 'Confirming booking...'
                 : `Confirm Booking (${offer.creditPrice} CR)`}
-            </button>
+            </motion.button>
           </div>
         </motion.div>
       </motion.div>

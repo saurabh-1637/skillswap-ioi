@@ -6,7 +6,7 @@ import { AnimatedHeading } from './motion/AnimatedHeading.tsx';
 import { ScrollReveal } from './motion/ScrollReveal.tsx';
 import { SectionTransition } from './motion/SectionTransition.tsx';
 import { MemberAvatar } from './ui/MemberAvatar.tsx';
-import { EDITORIAL_EASE } from '../lib/motionConfig.ts';
+import { EDITORIAL_EASE, SPRING_SNAPPY } from '../lib/motionConfig.ts';
 
 interface SessionsSectionProps {
   bookings: Booking[];
@@ -28,7 +28,7 @@ const STATUS_TABS: { id: 'all' | BookingStatus; label: string }[] = [
 function StatusIndicator({ booking }: { booking: Booking }) {
   if (booking.status === 'completed') {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#024F45]">
         <CheckCircle2 className="w-3.5 h-3.5" />
         <span>Completed</span>
       </span>
@@ -38,7 +38,7 @@ function StatusIndicator({ booking }: { booking: Booking }) {
     const refunded = booking.refundedCredits ?? booking.credits;
     const isPartial = refunded < booking.credits;
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-700">
+      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#639085]">
         <XCircle className="w-3.5 h-3.5" />
         <span>
           Cancelled · {isPartial ? '50% Refunded' : 'Refunded'} {refunded} CR
@@ -47,7 +47,7 @@ function StatusIndicator({ booking }: { booking: Booking }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B5CE0]">
+    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#639085]">
       <Clock className="w-3.5 h-3.5" />
       <span>Upcoming</span>
     </span>
@@ -84,24 +84,24 @@ export function SessionsSection({
   return (
     <SectionTransition
       id="sessions"
-      className="relative bg-[#EDF0FF] text-[#24233B] py-20 sm:py-28 px-4 sm:px-6 lg:px-10"
+      className="relative bg-[#FEFFEB] text-[#1A1A1A] py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-[#D8D8C7]"
     >
       <div className="mx-auto max-w-[1320px]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <ScrollReveal yOffset={14}>
-              <p className="text-sm font-medium text-[#6B5CE0] mb-3">03. My Sessions Timeline</p>
+              <p className="text-sm font-medium text-[#639085] mb-3">03. My Sessions Timeline</p>
             </ScrollReveal>
             <AnimatedHeading
               as="h2"
               text="Track upcoming swaps, refunds, and session ratings."
-              className="text-[clamp(2rem,3.6vw,3.15rem)] font-light leading-[1.08] tracking-tight text-[#24233B] max-w-2xl"
+              className="text-[clamp(2.2rem,3.8vw,3.35rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#1A1A1A] max-w-2xl"
             />
           </div>
 
           {/* Segmented Filter Tabs */}
           <ScrollReveal yOffset={14}>
-            <div className="neu-inset rounded-2xl p-1.5 grid grid-cols-2 sm:flex sm:items-center gap-1">
+            <div className="bg-[#FAFBE3] border border-[#D8D8C7] rounded-2xl p-1.5 grid grid-cols-2 sm:flex sm:items-center gap-1">
               {STATUS_TABS.map((tab) => {
                 const active = statusFilter === tab.id;
                 return (
@@ -111,8 +111,8 @@ export function SessionsSection({
                     onClick={() => setStatusFilter(tab.id)}
                     className={`px-3 sm:px-3.5 py-2 rounded-xl text-[11px] sm:text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-white text-[#24233B] shadow-sm'
-                        : 'text-[#595775] hover:text-[#24233B]'
+                        ? 'bg-[#024F45] text-[#FEFFEB]'
+                        : 'text-[#4F5753] hover:text-[#1A1A1A]'
                     }`}
                   >
                     {tab.label} ({counts[tab.id]})
@@ -128,28 +128,28 @@ export function SessionsSection({
           {isLoading ? (
             <div className="space-y-4">
               {[0, 1].map((s) => (
-                <div key={s} className="neu-surface rounded-[24px] h-36 animate-pulse" />
+                <div key={s} className="wispr-card rounded-[22px] h-36 animate-pulse" />
               ))}
             </div>
           ) : filteredBookings.length === 0 ? (
-            <div className="neu-surface rounded-[24px] p-10 sm:p-12 text-center">
-              <p className="font-display text-2xl font-light text-[#24233B]">
+            <div className="wispr-card rounded-[22px] p-10 sm:p-12 text-center">
+              <p className="font-display text-3xl font-normal text-[#1A1A1A]">
                 No sessions in this view
               </p>
-              <p className="mt-2 text-sm text-[#595775]">
+              <p className="mt-2 text-sm text-[#4F5753]">
                 Book a session in the Marketplace above to see it appear on your personal timeline.
               </p>
             </div>
           ) : (
             <div className="relative pl-6 sm:pl-10 space-y-6">
-              {/* Animated vertical timeline connector */}
+              {/* Animated vertical sage-to-forest timeline connector */}
               <motion.div
                 aria-hidden="true"
                 initial={prefersReduced ? false : { scaleY: 0 }}
                 whileInView={{ scaleY: 1 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
-                className="origin-top absolute left-2.5 sm:left-4 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#8878EF] via-[#B69BFF] to-transparent"
+                className="origin-top absolute left-2.5 sm:left-4 top-3 bottom-3 w-[1.5px] bg-gradient-to-b from-[#024F45] via-[#639085] to-[#D8D8C7]"
               />
 
               <AnimatePresence mode="popLayout">
@@ -180,33 +180,41 @@ export function SessionsSection({
                       {/* Timeline Node Marker */}
                       <span
                         aria-hidden="true"
-                        className={`absolute -left-[20px] sm:-left-[30px] top-7 w-3.5 h-3.5 rounded-full border-2 border-[#EDF0FF] ${
+                        className={`absolute -left-[20px] sm:-left-[30px] top-7 w-3.5 h-3.5 rounded-full border-2 border-[#FEFFEB] ${
                           booking.status === 'completed'
-                            ? 'bg-emerald-500'
+                            ? 'bg-[#024F45]'
                             : booking.status === 'cancelled'
-                              ? 'bg-rose-400'
-                              : 'bg-[#8878EF]'
+                              ? 'bg-[#D8D8C7]'
+                              : 'bg-[#639085]'
                         }`}
-                      />
+                      >
+                        {booking.status === 'upcoming' && !prefersReduced && (
+                          <motion.span
+                            animate={{ scale: [1, 1.9, 1], opacity: [0.55, 0, 0.55] }}
+                            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                            className="absolute inset-0 rounded-full bg-[#639085]"
+                          />
+                        )}
+                      </span>
 
-                      <div className="neu-surface rounded-[24px] p-4 sm:p-6">
+                      <div className="wispr-card rounded-[22px] p-4 sm:p-6">
                         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                           <div className="space-y-2.5 min-w-0">
                             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                              <span className="font-mono-tabular font-medium text-[#24233B]">
+                              <span className="font-mono-tabular font-semibold text-[#024F45]">
                                 {booking.id}
                               </span>
-                              <span aria-hidden="true" className="text-[#8878EF]/40">·</span>
+                              <span aria-hidden="true" className="text-[#D8D8C7]">·</span>
                               <StatusIndicator booking={booking} />
-                              <span aria-hidden="true" className="text-[#8878EF]/40">·</span>
-                              <span className="text-[#595775]">{booking.offerCategory}</span>
+                              <span aria-hidden="true" className="text-[#D8D8C7]">·</span>
+                              <span className="text-[#4F5753]">{booking.offerCategory}</span>
                             </div>
 
-                            <h3 className="font-display text-lg sm:text-xl font-medium text-[#24233B]">
+                            <h3 className="font-display text-xl sm:text-2xl font-medium text-[#1A1A1A]">
                               {booking.offerTitle}
                             </h3>
 
-                            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#595775]">
+                            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#4F5753]">
                               <div className="flex items-center gap-2">
                                 <MemberAvatar
                                   name={booking.mentorName}
@@ -217,10 +225,10 @@ export function SessionsSection({
                                 <span>Mentor: {booking.mentorName}</span>
                               </div>
                               <span className="inline-flex items-center gap-1.5 font-mono-tabular">
-                                <Calendar className="w-3.5 h-3.5 text-[#6B5CE0]" />
+                                <Calendar className="w-3.5 h-3.5 text-[#639085]" />
                                 {booking.slotLabel}
                               </span>
-                              <span className="font-mono-tabular font-semibold text-[#24233B]">
+                              <span className="font-mono-tabular font-semibold text-[#024F45]">
                                 {booking.credits} CR
                               </span>
                             </div>
@@ -229,9 +237,12 @@ export function SessionsSection({
                           {/* Contextual Session Actions */}
                           <div className="flex flex-wrap items-center gap-3 shrink-0">
                             {canCancel && (
-                              <button
+                              <motion.button
                                 type="button"
                                 disabled={busyBookingId === booking.id}
+                                whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.01 }}
+                                whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                                transition={SPRING_SNAPPY}
                                 onClick={async () => {
                                   setBusyBookingId(booking.id);
                                   try {
@@ -240,40 +251,43 @@ export function SessionsSection({
                                     setBusyBookingId(null);
                                   }
                                 }}
-                                className="px-4 py-2.5 rounded-xl neu-control text-xs font-medium text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer disabled:opacity-50"
+                                className="px-4 py-2.5 rounded-xl bg-[#FAFBE3] hover:bg-rose-50 border border-[#D8D8C7] hover:border-rose-300 text-xs font-medium text-[#1A1A1A] hover:text-rose-800 transition-colors cursor-pointer disabled:opacity-50"
                               >
                                 {busyBookingId === booking.id
                                   ? 'Cancelling...'
                                   : isFullRefund
                                     ? `Cancel · Full Refund (${expectedRefund} CR)`
                                     : `Cancel · 50% Refund (${expectedRefund} CR)`}
-                              </button>
+                              </motion.button>
                             )}
 
                             {canRate && !isRatingOpen && (
-                              <button
+                              <motion.button
                                 type="button"
+                                whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.02 }}
+                                whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                                transition={SPRING_SNAPPY}
                                 onClick={() => {
                                   setRatingTargetId(booking.id);
                                   setDraftStars(5);
                                   setDraftReview('');
                                 }}
-                                className="px-4 py-2.5 rounded-xl bg-[#8878EF] hover:bg-[#7666DF] text-white text-xs font-medium shadow-[0_8px_18px_-6px_rgba(136,120,239,0.65)] transition-colors cursor-pointer"
+                                className="wispr-btn-sheen px-4 py-2.5 rounded-xl bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB] text-xs font-medium transition-colors cursor-pointer"
                               >
                                 Rate Session
-                              </button>
+                              </motion.button>
                             )}
 
                             {booking.rating !== null && (
-                              <div className="flex items-center gap-1.5 text-xs text-[#24233B]">
+                              <div className="flex items-center gap-1.5 text-xs text-[#1A1A1A]">
                                 <div className="flex items-center gap-0.5">
                                   {[1, 2, 3, 4, 5].map((star) => (
                                     <Star
                                       key={star}
                                       className={`w-3.5 h-3.5 ${
                                         star <= (booking.rating ?? 0)
-                                          ? 'fill-[#8878EF] text-[#8878EF]'
-                                          : 'text-[#C6C2E8]'
+                                          ? 'fill-[#024F45] text-[#024F45]'
+                                          : 'text-[#D8D8C7]'
                                       }`}
                                     />
                                   ))}
@@ -286,14 +300,12 @@ export function SessionsSection({
                           </div>
                         </div>
 
-                        {/* Rating Review Display */}
                         {booking.review && (
-                          <p className="mt-3 pt-3 border-t border-[#8878EF]/15 text-xs text-[#595775] italic">
+                          <p className="mt-3 pt-3 border-t border-[#D8D8C7] text-xs text-[#4F5753] italic">
                             &ldquo;{booking.review}&rdquo;
                           </p>
                         )}
 
-                        {/* Animated Star Rating Form */}
                         <AnimatePresence>
                           {isRatingOpen && (
                             <motion.div
@@ -303,9 +315,9 @@ export function SessionsSection({
                               transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
                               className="overflow-hidden"
                             >
-                              <div className="mt-5 pt-5 border-t border-[#8878EF]/20 space-y-4">
+                              <div className="mt-5 pt-5 border-t border-[#D8D8C7] space-y-4">
                                 <div className="flex flex-wrap items-center justify-between gap-3">
-                                  <span className="text-xs font-medium text-[#24233B]">
+                                  <span className="text-xs font-medium text-[#1A1A1A]">
                                     How was your session with {booking.mentorName}?
                                   </span>
                                   <div className="flex items-center gap-1.5">
@@ -322,8 +334,8 @@ export function SessionsSection({
                                         <Star
                                           className={`w-5 h-5 transition-colors ${
                                             star <= draftStars
-                                              ? 'fill-[#8878EF] text-[#8878EF]'
-                                              : 'text-[#C6C2E8]'
+                                              ? 'fill-[#024F45] text-[#024F45]'
+                                              : 'text-[#D8D8C7]'
                                           }`}
                                         />
                                       </motion.button>
@@ -331,14 +343,14 @@ export function SessionsSection({
                                   </div>
                                 </div>
 
-                                <div className="neu-inset rounded-xl px-4 py-2.5">
+                                <div className="wispr-input rounded-xl px-4 py-2.5">
                                   <input
                                     type="text"
                                     value={draftReview}
                                     onChange={(e) => setDraftReview(e.target.value)}
                                     placeholder="Optional note on clarity, depth, or takeaway..."
                                     maxLength={240}
-                                    className="w-full bg-transparent text-xs text-[#24233B] placeholder:text-[#7B7898] focus:outline-none"
+                                    className="w-full bg-transparent text-xs text-[#1A1A1A] placeholder:text-[#639085]/75 focus:outline-none"
                                   />
                                 </div>
 
@@ -346,13 +358,16 @@ export function SessionsSection({
                                   <button
                                     type="button"
                                     onClick={() => setRatingTargetId(null)}
-                                    className="px-3.5 py-2 rounded-xl neu-control text-xs font-medium text-[#595775] cursor-pointer"
+                                    className="px-3.5 py-2 rounded-xl bg-white border border-[#D8D8C7] text-xs font-medium text-[#4F5753] cursor-pointer"
                                   >
                                     Cancel
                                   </button>
-                                  <button
+                                  <motion.button
                                     type="button"
                                     disabled={busyBookingId === booking.id}
+                                    whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.02 }}
+                                    whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                                    transition={SPRING_SNAPPY}
                                     onClick={async () => {
                                       setBusyBookingId(booking.id);
                                       try {
@@ -362,10 +377,10 @@ export function SessionsSection({
                                         setBusyBookingId(null);
                                       }
                                     }}
-                                    className="px-4 py-2 rounded-xl bg-[#24233B] text-white text-xs font-medium cursor-pointer disabled:opacity-50"
+                                    className="wispr-btn-sheen px-4 py-2 rounded-xl bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB] text-xs font-medium cursor-pointer disabled:opacity-50"
                                   >
                                     {busyBookingId === booking.id ? 'Submitting...' : 'Submit Rating'}
-                                  </button>
+                                  </motion.button>
                                 </div>
                               </div>
                             </motion.div>
