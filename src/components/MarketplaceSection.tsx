@@ -86,7 +86,7 @@ function MarketplaceOfferCard({
       className="w-[280px] sm:w-[344px] lg:w-[376px] shrink-0 snap-start"
     >
       <FloatingCard className="group h-full" magnetic={false}>
-        <article className="h-full wispr-card rounded-[22px] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 hover:border-[#639085] hover:shadow-[0_24px_46px_-22px_rgba(2,79,69,0.28)]">
+        <article className="h-full wispr-card rounded-[22px] p-4 sm:p-5 flex flex-col justify-between transition-all duration-300 hover:border-[#75A9AA] hover:shadow-[0_24px_46px_-22px_rgba(7,91,104,0.28)]">
           <div>
             <SkillVisual
               title={offer.title}
@@ -96,35 +96,35 @@ function MarketplaceOfferCard({
             />
 
             {/* Unboxed Metadata Row */}
-            <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[#4F5753]">
+            <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[#425F65]">
               <div className="flex items-center gap-1.5 truncate">
-                <span className="font-semibold text-[#024F45]">{offer.category}</span>
+                <span className="font-semibold text-[#075B68]">{offer.category}</span>
                 <span aria-hidden="true">·</span>
                 <span>{offer.level}</span>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1 font-mono-tabular">
-                  <Clock className="w-3 h-3 text-[#639085]" />
+                  <Clock className="w-3 h-3 text-[#75A9AA]" />
                   {offer.durationMinutes}m
                 </span>
               </div>
-              <div className="inline-flex items-center gap-1 font-mono-tabular text-[#1A1A1A] shrink-0">
-                <Star className="w-3.5 h-3.5 fill-[#024F45] text-[#024F45]" />
+              <div className="inline-flex items-center gap-1 font-mono-tabular text-[#172B30] shrink-0">
+                <Star className="w-3.5 h-3.5 fill-[#075B68] text-[#075B68]" />
                 <span>{offer.ratingCount > 0 ? offer.ratingAvg.toFixed(1) : 'New'}</span>
                 {offer.ratingCount > 0 && (
-                  <span className="text-[#639085]">({offer.ratingCount})</span>
+                  <span className="text-[#425F65]">({offer.ratingCount})</span>
                 )}
               </div>
             </div>
 
-            <h3 className="mt-2.5 font-display text-2xl font-medium text-[#1A1A1A] leading-snug line-clamp-2 group-hover:text-[#024F45] transition-colors">
+            <h3 className="mt-2.5 font-display text-2xl font-medium text-[#172B30] leading-snug line-clamp-2 group-hover:text-[#075B68] transition-colors">
               {offer.title}
             </h3>
-            <p className="mt-2 text-sm text-[#4F5753] leading-relaxed line-clamp-2">
+            <p className="mt-2 text-sm text-[#425F65] leading-relaxed line-clamp-2">
               {offer.description}
             </p>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#D8D8C7]">
+          <div className="mt-6 pt-4 border-t border-[#BFD5D3]">
             {/* Mentor Row */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -135,20 +135,20 @@ function MarketplaceOfferCard({
                   theme="light"
                 />
                 <div className="min-w-0">
-                  <div className="text-xs font-semibold text-[#1A1A1A] truncate">
+                  <div className="text-xs font-semibold text-[#172B30] truncate">
                     {offer.mentorName}
                   </div>
-                  <div className="text-[11px] text-[#639085] truncate">{offer.mentorRole}</div>
+                  <div className="text-[11px] text-[#425F65] truncate">{offer.mentorRole}</div>
                 </div>
               </div>
 
               <div className="text-right shrink-0">
-                <div className="font-mono-tabular text-lg font-semibold text-[#024F45]">
+                <div className="font-mono-tabular text-lg font-semibold text-[#075B68]">
                   {offer.creditPrice} CR
                 </div>
                 <div
                   className={`font-mono-tabular text-[11px] ${
-                    noSlots ? 'text-rose-700 font-medium' : 'text-[#639085]'
+                    noSlots ? 'text-rose-700 font-medium' : 'text-[#425F65]'
                   }`}
                 >
                   {noSlots
@@ -169,8 +169,8 @@ function MarketplaceOfferCard({
                 transition={SPRING_SNAPPY}
                 className={`group/btn w-full py-2.5 px-4 rounded-xl text-sm font-medium flex items-center justify-center gap-2 transition-colors duration-200 whitespace-nowrap cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${
                   isOwnOffer
-                    ? 'bg-[#FAFBE3] hover:bg-[#F1F3D6] border border-[#D8D8C7] text-[#4F5753] hover:text-[#1A1A1A]'
-                    : 'wispr-btn-sheen bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB] shadow-[0_10px_22px_-12px_rgba(2,79,69,0.55)]'
+                    ? 'bg-[#DCEBE8]/65 hover:bg-[#DCEBE8] border border-[#BFD5D3] text-[#172B30]'
+                    : 'wispr-btn-sheen bg-[#075B68] hover:bg-[#054650] text-[#FEFFEB] shadow-[0_10px_22px_-12px_rgba(7,91,104,0.55)]'
                 }`}
               >
                 <span>
@@ -216,7 +216,6 @@ export function MarketplaceSection({
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
 
-  // Scroll-linked horizontal parallax across the 1 or 2 marketplace rows
   const { scrollYProgress } = useScroll({
     target: galleryRef,
     offset: ['start end', 'end start'],
@@ -279,36 +278,36 @@ export function MarketplaceSection({
   return (
     <SectionTransition
       id="marketplace"
-      className="relative bg-[#FEFFEB] text-[#1A1A1A] py-20 sm:py-28 px-4 sm:px-6 lg:px-10"
+      className="relative bg-[#FEFFEB] text-[#172B30] py-20 sm:py-28 px-4 sm:px-6 lg:px-10"
     >
       <div className="mx-auto max-w-[1320px]">
         {/* Editorial Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
             <ScrollReveal yOffset={14}>
-              <p className="text-sm font-medium text-[#639085] mb-3">
+              <p className="text-sm font-medium text-[#075B68] mb-3">
                 01. Curated Skill Marketplace
               </p>
             </ScrollReveal>
             <AnimatedHeading
               as="h2"
               text="Exchange focused sessions with verified peers."
-              className="text-[clamp(2.2rem,4vw,3.45rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#1A1A1A]"
+              className="text-[clamp(2.2rem,4vw,3.45rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#172B30]"
             />
           </div>
 
           <ScrollReveal yOffset={14} className="flex items-center gap-6 shrink-0">
             <div className="wispr-card rounded-2xl px-4 sm:px-5 py-3.5 flex items-center gap-4 sm:gap-5">
               <div>
-                <div className="text-xs text-[#639085]">Available offers</div>
-                <div className="text-2xl font-medium text-[#1A1A1A]">
+                <div className="text-xs text-[#425F65]">Available offers</div>
+                <div className="text-2xl font-medium text-[#172B30]">
                   <SmoothCounter value={offers.length} />
                 </div>
               </div>
-              <span aria-hidden="true" className="h-8 w-px bg-[#D8D8C7]" />
+              <span aria-hidden="true" className="h-8 w-px bg-[#BFD5D3]" />
               <div>
-                <div className="text-xs text-[#639085]">Your balance</div>
-                <div className="text-2xl font-medium text-[#024F45]">
+                <div className="text-xs text-[#425F65]">Your balance</div>
+                <div className="text-2xl font-medium text-[#075B68]">
                   <SmoothCounter value={activeMember?.credits ?? 0} suffix=" CR" />
                 </div>
               </div>
@@ -326,14 +325,14 @@ export function MarketplaceSection({
                   Search skills, categories, or mentors
                 </label>
                 <div className="wispr-input rounded-xl px-4 py-2.5 flex items-center gap-3">
-                  <Search className="w-4 h-4 text-[#639085] shrink-0" />
+                  <Search className="w-4 h-4 text-[#75A9AA] shrink-0" />
                   <input
                     id="marketplace-search"
                     type="text"
                     value={search}
                     onChange={(e) => onSearchChange(e.target.value)}
                     placeholder="Search skill title, mentor, or topic..."
-                    className="w-full bg-transparent text-sm text-[#1A1A1A] placeholder:text-[#639085]/75 focus:outline-none"
+                    className="w-full bg-transparent text-sm text-[#172B30] placeholder:text-[#425F65]/70 focus:outline-none"
                   />
                   {search && (
                     <motion.button
@@ -341,7 +340,7 @@ export function MarketplaceSection({
                       whileTap={prefersReduced ? undefined : { scale: 0.88 }}
                       onClick={() => onSearchChange('')}
                       aria-label="Clear search"
-                      className="p-1 rounded-full hover:bg-[#FEFFEB] text-[#4F5753] cursor-pointer"
+                      className="p-1 rounded-full hover:bg-[#DCEBE8]/65 text-[#425F65] cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </motion.button>
@@ -351,7 +350,7 @@ export function MarketplaceSection({
 
               {/* Level Segmented Control */}
               <div className="lg:col-span-4">
-                <div className="bg-[#FAFBE3] border border-[#D8D8C7] rounded-xl p-1 grid grid-cols-2 sm:flex sm:items-center gap-1">
+                <div className="bg-[#DCEBE8]/65 border border-[#BFD5D3] rounded-xl p-1 grid grid-cols-2 sm:flex sm:items-center gap-1">
                   {LEVELS.map((lvl) => {
                     const active = level === lvl;
                     return (
@@ -362,8 +361,8 @@ export function MarketplaceSection({
                         onClick={() => onLevelChange(lvl)}
                         className={`flex-1 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                           active
-                            ? 'bg-[#024F45] text-[#FEFFEB] shadow-sm'
-                            : 'text-[#4F5753] hover:text-[#1A1A1A]'
+                            ? 'bg-[#075B68] text-[#FEFFEB] shadow-sm'
+                            : 'text-[#425F65] hover:text-[#172B30]'
                         }`}
                       >
                         {lvl}
@@ -376,12 +375,12 @@ export function MarketplaceSection({
               {/* Sort Dropdown */}
               <div className="lg:col-span-2">
                 <div className="wispr-input rounded-xl px-3.5 py-2.5 flex items-center gap-2">
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#024F45] shrink-0" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#075B68] shrink-0" />
                   <select
                     aria-label="Sort offers"
                     value={sort}
                     onChange={(e) => onSortChange(e.target.value)}
-                    className="w-full bg-transparent text-xs font-medium text-[#1A1A1A] focus:outline-none cursor-pointer"
+                    className="w-full bg-transparent text-xs font-medium text-[#172B30] focus:outline-none cursor-pointer"
                   >
                     <option value="newest">Newest</option>
                     <option value="rating_desc">Top Rated</option>
@@ -408,8 +407,8 @@ export function MarketplaceSection({
                       onClick={() => onCategoryChange(cat)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-[#024F45] text-[#FEFFEB] shadow-sm'
-                          : 'bg-[#FAFBE3] border border-[#D8D8C7] text-[#4F5753] hover:text-[#1A1A1A] hover:border-[#639085]'
+                          ? 'bg-[#075B68] text-[#FEFFEB] shadow-sm'
+                          : 'bg-[#DCEBE8]/55 border border-[#BFD5D3] text-[#425F65] hover:text-[#172B30] hover:border-[#75A9AA]'
                       }`}
                     >
                       {cat}
@@ -428,7 +427,7 @@ export function MarketplaceSection({
                       onCategoryChange('All');
                       onLevelChange('All');
                     }}
-                    className="text-xs font-medium text-[#024F45] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                    className="text-xs font-medium text-[#075B68] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Clear filters
                   </motion.button>
@@ -437,15 +436,15 @@ export function MarketplaceSection({
                 <div
                   role="group"
                   aria-label="Row layout"
-                  className="bg-[#FAFBE3] border border-[#D8D8C7] rounded-xl p-1 inline-flex items-center gap-1"
+                  className="bg-[#DCEBE8]/65 border border-[#BFD5D3] rounded-xl p-1 inline-flex items-center gap-1"
                 >
                   <button
                     type="button"
                     onClick={() => setRowLayout('1-row')}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       rowLayout === '1-row'
-                        ? 'bg-[#024F45] text-[#FEFFEB]'
-                        : 'text-[#4F5753] hover:text-[#1A1A1A]'
+                        ? 'bg-[#075B68] text-[#FEFFEB]'
+                        : 'text-[#425F65] hover:text-[#172B30]'
                     }`}
                   >
                     <Rows2 className="w-3.5 h-3.5" />
@@ -456,8 +455,8 @@ export function MarketplaceSection({
                     onClick={() => setRowLayout('2-row')}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       rowLayout === '2-row'
-                        ? 'bg-[#024F45] text-[#FEFFEB]'
-                        : 'text-[#4F5753] hover:text-[#1A1A1A]'
+                        ? 'bg-[#075B68] text-[#FEFFEB]'
+                        : 'text-[#425F65] hover:text-[#172B30]'
                     }`}
                   >
                     <LayoutGrid className="w-3.5 h-3.5" />
@@ -478,19 +477,19 @@ export function MarketplaceSection({
                   key={skeleton}
                   className="w-[280px] sm:w-[344px] lg:w-[376px] shrink-0 wispr-card rounded-[22px] p-5 space-y-4 animate-pulse"
                 >
-                  <div className="h-44 rounded-2xl bg-[#EAEBD6]" />
-                  <div className="h-5 w-3/4 rounded bg-[#EAEBD6]" />
-                  <div className="h-4 w-full rounded bg-[#F2F3E0]" />
-                  <div className="h-10 w-full rounded-xl bg-[#EAEBD6]" />
+                  <div className="h-44 rounded-2xl bg-[#DCEBE8]" />
+                  <div className="h-5 w-3/4 rounded bg-[#DCEBE8]" />
+                  <div className="h-4 w-full rounded bg-[#DCEBE8]/60" />
+                  <div className="h-10 w-full rounded-xl bg-[#DCEBE8]" />
                 </div>
               ))}
             </div>
           ) : offers.length === 0 ? (
             <div className="wispr-card rounded-[22px] p-12 text-center">
-              <p className="font-display text-3xl font-normal text-[#1A1A1A]">
+              <p className="font-display text-3xl font-normal text-[#172B30]">
                 No matching skill offers found
               </p>
-              <p className="mt-2 text-sm text-[#4F5753]">
+              <p className="mt-2 text-sm text-[#425F65]">
                 Adjust your search query, category, or skill level filter to browse open mentoring sessions.
               </p>
               {hasFilters && (
@@ -503,7 +502,7 @@ export function MarketplaceSection({
                     onCategoryChange('All');
                     onLevelChange('All');
                   }}
-                  className="wispr-btn-sheen mt-6 px-5 py-2.5 rounded-xl bg-[#024F45] text-[#FEFFEB] text-sm font-medium cursor-pointer"
+                  className="wispr-btn-sheen mt-6 px-5 py-2.5 rounded-xl bg-[#075B68] text-[#FEFFEB] text-sm font-medium cursor-pointer"
                 >
                   Reset Marketplace Filters
                 </motion.button>
@@ -513,7 +512,7 @@ export function MarketplaceSection({
             <div className="space-y-5">
               {/* Row Scroll Controls & Indicator */}
               <div className="flex items-center justify-between gap-4">
-                <p className="text-xs text-[#639085]">
+                <p className="text-xs text-[#425F65]">
                   {effectiveTwoRows
                     ? `2-row horizontal shelf · ${offers.length} sessions`
                     : `Single-row horizontal shelf · ${offers.length} sessions`}
@@ -528,7 +527,7 @@ export function MarketplaceSection({
                     whileTap={prefersReduced || !canScrollLeft ? undefined : { scale: 0.94 }}
                     transition={SPRING_SNAPPY}
                     aria-label="Scroll offers left"
-                    className="w-9 h-9 rounded-xl bg-white border border-[#D8D8C7] hover:border-[#024F45] text-[#024F45] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-9 h-9 rounded-xl bg-white border border-[#BFD5D3] hover:border-[#075B68] text-[#075B68] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </motion.button>
@@ -540,7 +539,7 @@ export function MarketplaceSection({
                     whileTap={prefersReduced || !canScrollRight ? undefined : { scale: 0.94 }}
                     transition={SPRING_SNAPPY}
                     aria-label="Scroll offers right"
-                    className="w-9 h-9 rounded-xl bg-white border border-[#D8D8C7] hover:border-[#024F45] text-[#024F45] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="w-9 h-9 rounded-xl bg-white border border-[#BFD5D3] hover:border-[#075B68] text-[#075B68] flex items-center justify-center transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </motion.button>
@@ -595,11 +594,11 @@ export function MarketplaceSection({
               </div>
 
               {/* Horizontal Scroll Track Progress Indicator */}
-              <div className="h-1.5 w-full rounded-full bg-[#EAEBD6] overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-[#DCEBE8] overflow-hidden">
                 <motion.div
                   animate={{ width: `${Math.max(18, Math.round(scrollProgress * 100))}%` }}
                   transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-                  className="h-full rounded-full bg-gradient-to-r from-[#024F45] to-[#639085]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#075B68] to-[#75A9AA]"
                 />
               </div>
             </div>

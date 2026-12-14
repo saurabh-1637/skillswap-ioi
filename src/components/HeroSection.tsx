@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import type { MotionValue } from 'motion/react';
-import { ArrowDownRight, ArrowRight, Clock, Star } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, CheckCircle2, Clock, FileText, Mic, Star } from 'lucide-react';
 import { AnimatedHeading } from './motion/AnimatedHeading.tsx';
 import { StickyStorySection } from './motion/StickyStorySection.tsx';
 import { GlassPanel } from './ui/GlassPanel.tsx';
@@ -36,6 +36,24 @@ const STORY_PILLARS = [
   },
 ];
 
+const TRANSCRIPT_LINES = [
+  {
+    time: '00:14',
+    speaker: 'Elena · Mentor',
+    note: 'Replace heavy drop shadows with 1px mist-teal hairlines and balanced scale.',
+  },
+  {
+    time: '00:48',
+    speaker: 'Aarav · Learner',
+    note: 'Updated token contrast to #075B68 on #FEFFEB — AA ratio verified across cards.',
+  },
+  {
+    time: '01:22',
+    speaker: 'Session Summary',
+    note: 'Action takeaway logged · 3 CR settled cleanly upon completion.',
+  },
+];
+
 function OrganicLineArtwork({ reducedMotion }: { reducedMotion: boolean }) {
   return (
     <svg
@@ -47,8 +65,8 @@ function OrganicLineArtwork({ reducedMotion }: { reducedMotion: boolean }) {
       <motion.path
         d="M-80 650 C 260 520, 480 710, 860 440 C 1140 245, 1340 290, 1520 175"
         fill="none"
-        stroke="#639085"
-        strokeOpacity="0.28"
+        stroke="#75A9AA"
+        strokeOpacity="0.34"
         strokeWidth="1.25"
         initial={reducedMotion ? undefined : { pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
@@ -57,8 +75,8 @@ function OrganicLineArtwork({ reducedMotion }: { reducedMotion: boolean }) {
       <motion.path
         d="M-60 220 C 310 340, 690 140, 1080 390 C 1270 510, 1410 450, 1520 400"
         fill="none"
-        stroke="#024F45"
-        strokeOpacity="0.14"
+        stroke="#075B68"
+        strokeOpacity="0.16"
         strokeWidth="1"
         initial={reducedMotion ? undefined : { pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
@@ -67,8 +85,8 @@ function OrganicLineArtwork({ reducedMotion }: { reducedMotion: boolean }) {
       <motion.path
         d="M160 790 C 360 660, 520 640, 720 710 C 920 780, 1180 650, 1360 560"
         fill="none"
-        stroke="#D8D8C7"
-        strokeWidth="1.25"
+        stroke="#DCEBE8"
+        strokeWidth="1.5"
         initial={reducedMotion ? undefined : { pathLength: 0 }}
         animate={{ pathLength: 1 }}
         transition={{ duration: 1.8, delay: 0.3, ease: EDITORIAL_EASE }}
@@ -79,21 +97,87 @@ function OrganicLineArtwork({ reducedMotion }: { reducedMotion: boolean }) {
             cx="860"
             cy="440"
             r="4.5"
-            fill="#024F45"
-            animate={{ r: [4, 7, 4], opacity: [0.35, 0.7, 0.35] }}
+            fill="#075B68"
+            animate={{ r: [4, 7, 4], opacity: [0.35, 0.72, 0.35] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.circle
             cx="1080"
             cy="390"
             r="3.5"
-            fill="#639085"
-            animate={{ r: [3, 6, 3], opacity: [0.3, 0.65, 0.3] }}
+            fill="#75A9AA"
+            animate={{ r: [3, 6, 3], opacity: [0.35, 0.7, 0.35] }}
             transition={{ duration: 5.5, delay: 1.2, repeat: Infinity, ease: 'easeInOut' }}
           />
         </>
       )}
     </svg>
+  );
+}
+
+function SessionTranscriptPanel({
+  reducedMotion,
+  className = '',
+}: {
+  reducedMotion: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`rounded-2xl bg-[#DCEBE8]/65 border border-[#BFD5D3] p-4 sm:p-5 ${className}`}
+    >
+      <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#BFD5D3]">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#075B68]">
+          <Mic className="w-3.5 h-3.5 text-[#075B68]" />
+          <span>Session Note Capture</span>
+        </div>
+        <div className="flex items-center gap-1" aria-hidden="true">
+          {[10, 16, 12, 18, 11].map((h, i) => (
+            <motion.span
+              key={i}
+              animate={
+                reducedMotion
+                  ? undefined
+                  : { scaleY: [0.45, 1, 0.55, 0.9, 0.45] }
+              }
+              transition={{
+                duration: 1.8,
+                delay: i * 0.14,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              style={{ height: `${h}px` }}
+              className="w-0.5 rounded-full bg-[#075B68]/70 origin-center"
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-2.5">
+        {TRANSCRIPT_LINES.map((line, idx) => (
+          <motion.div
+            key={line.time}
+            initial={reducedMotion ? undefined : { opacity: 0, x: -8 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.42,
+              delay: idx * 0.12,
+              ease: EDITORIAL_EASE,
+            }}
+            className="flex items-start gap-2.5 text-xs"
+          >
+            <span className="font-mono-tabular text-[11px] font-medium text-[#075B68] shrink-0 pt-0.5">
+              {line.time}
+            </span>
+            <div className="min-w-0">
+              <span className="font-semibold text-[#172B30]">{line.speaker}: </span>
+              <span className="text-[#425F65] leading-relaxed">{line.note}</span>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -115,33 +199,39 @@ function DesktopHeroStage({
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const smooth = useSpring(progress, { stiffness: 130, damping: 26, mass: 0.65 });
 
-  // Subtle natural parallax
-  const backdropY = useTransform(smooth, [0, 1], [0, -70]);
-  const visualY = useTransform(smooth, [0, 0.55, 1], [0, -16, 0]);
+  // Wispr Notetaker-inspired subtle parallax & horizontal glide
+  const backdropY = useTransform(smooth, [0, 1], [0, -75]);
+  const visualY = useTransform(smooth, [0, 0.55, 1], [0, -18, 0]);
   const visualScale = useTransform(smooth, [0, 0.55, 1], [1, 0.96, 0.93]);
   const visualX = useTransform(smooth, [0, 0.42, 0.72, 1], ['0%', '0%', '-104%', '-104%']);
 
-  // Stage 1 headline moves gently up and fades
+  // Stage 1 headline moves cleanly out as Stage 2 glides in
   const heroTextY = useTransform(smooth, [0, 0.36], [0, -72]);
   const heroTextOpacity = useTransform(smooth, [0, 0.34], [1, 0]);
 
-  // Floating skill-exchange visual elements
+  // Floating glass UI cards
   const card1Y = useTransform(smooth, [0, 0.45, 0.85], [0, -44, -90]);
   const card1Opacity = useTransform(smooth, [0, 0.36, 0.52], [1, 0.9, 0]);
 
   const card2Y = useTransform(smooth, [0, 0.45, 0.85], [0, -64, -100]);
   const card2Opacity = useTransform(smooth, [0, 0.38, 0.54], [1, 0.9, 0]);
 
-  // Stage 2: How It Works editorial chapter
+  // Stage 2: How It Works + Animated Transcript chapter
   const storyOpacity = useTransform(smooth, [0.46, 0.66, 1], [0, 1, 1]);
   const storyY = useTransform(smooth, [0.46, 0.68], [40, 0]);
+  const leftNoteOpacity = useTransform(smooth, [0.56, 0.76, 1], [0, 1, 1]);
+  const leftNoteY = useTransform(smooth, [0.56, 0.76], [24, 0]);
 
   const cardA = featuredOffers[0];
   const cardB = featuredOffers[1];
 
   return (
     <div className="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-[#FEFFEB] pt-24 pb-12 px-6 lg:px-10">
-      {/* Organic Animated SVG Line Illustrations */}
+      {/* Subtle mist-teal atmosphere + organic animated SVG lines */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-0 w-[620px] h-[520px] rounded-full bg-[#DCEBE8]/55 blur-3xl"
+      />
       <motion.div
         style={reducedMotion ? undefined : { y: backdropY }}
         className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -164,11 +254,11 @@ function DesktopHeroStage({
               initial={reducedMotion ? undefined : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-              className="flex flex-wrap items-center gap-3 text-sm text-[#639085] mb-5"
+              className="flex flex-wrap items-center gap-3 text-sm text-[#425F65] mb-5"
             >
-              <span className="font-medium text-[#024F45]">Peer-to-Peer Skill Exchange</span>
-              <span aria-hidden="true" className="text-[#D8D8C7]">·</span>
-              <span className="font-mono-tabular text-xs font-medium text-[#024F45]">
+              <span className="font-medium text-[#075B68]">Peer-to-Peer Skill Exchange</span>
+              <span aria-hidden="true" className="text-[#BFD5D3]">·</span>
+              <span className="font-mono-tabular text-xs font-medium text-[#075B68]">
                 Enrolment ID: 2601040003
               </span>
             </motion.div>
@@ -177,14 +267,14 @@ function DesktopHeroStage({
               as="h1"
               immediate
               text="Learn together. Grow beyond."
-              className="text-[clamp(3.25rem,5.6vw,5.4rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#1A1A1A]"
+              className="text-[clamp(3.25rem,5.6vw,5.4rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#172B30]"
             />
 
             <motion.p
               initial={reducedMotion ? undefined : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.25, ease: EDITORIAL_EASE }}
-              className="mt-6 max-w-xl text-base sm:text-lg text-[#4F5753] leading-[1.65]"
+              className="mt-6 max-w-xl text-base sm:text-lg text-[#425F65] leading-[1.65]"
             >
               Share what you know. Discover what you don&apos;t. Exchange skills without exchanging money.
             </motion.p>
@@ -201,7 +291,7 @@ function DesktopHeroStage({
                 whileHover={reducedMotion ? undefined : { y: -2, scale: 1.02 }}
                 whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                 transition={SPRING_SNAPPY}
-                className="wispr-btn-sheen group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB] text-sm font-medium shadow-[0_12px_26px_-10px_rgba(2,79,69,0.5)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                className="wispr-btn-sheen group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#075B68] hover:bg-[#054650] text-[#FEFFEB] text-sm font-medium shadow-[0_12px_26px_-10px_rgba(7,91,104,0.48)] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Explore Skills</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -213,42 +303,72 @@ function DesktopHeroStage({
                 whileHover={reducedMotion ? undefined : { y: -2, scale: 1.015 }}
                 whileTap={reducedMotion ? undefined : { scale: 0.97 }}
                 transition={SPRING_SNAPPY}
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-[#FAFBE3] border border-[#D8D8C7] hover:border-[#639085] text-[#1A1A1A] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-[#DCEBE8]/65 border border-[#BFD5D3] hover:border-[#75A9AA] text-[#172B30] text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>How It Works</span>
-                <ArrowDownRight className="w-4 h-4 text-[#024F45] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="w-4 h-4 text-[#075B68] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </motion.button>
             </motion.div>
           </motion.div>
 
-          {/* Right Editorial Still-Life Visual + Floating Skill Cards */}
-          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[400px] lg:min-h-[500px]">
+          {/* Right Visual Frame + Floating Glass UI Cards */}
+          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[420px] lg:min-h-[520px]">
             <motion.div
               style={
                 reducedMotion
                   ? undefined
                   : { y: visualY, scale: visualScale, x: visualX }
               }
-              className="relative w-full max-w-[560px] aspect-[16/10] rounded-[28px] overflow-hidden wispr-card p-2.5 will-change-transform"
+              className="relative w-full max-w-[560px] will-change-transform"
             >
-              <div className="relative w-full h-full rounded-[20px] overflow-hidden bg-[#FAFBE3]">
-                {!heroImgFailed ? (
-                  <img
-                    src="/src/assets/images/wispr_hero_editorial_1797241861597.jpg"
-                    alt="Warm travertine and deep green vessels representing balanced peer knowledge exchange"
-                    referrerPolicy="no-referrer"
-                    onError={() => setHeroImgFailed(true)}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[#FAFBE3] flex items-center justify-center">
-                    <div className="w-32 h-32 rounded-full border border-[#639085]/50 bg-[#024F45]/10" />
-                  </div>
-                )}
+              <div className="aspect-[16/10] rounded-[28px] overflow-hidden wispr-card p-2.5">
+                <div className="relative w-full h-full rounded-[20px] overflow-hidden bg-[#DCEBE8]">
+                  {!heroImgFailed ? (
+                    <img
+                      src="/src/assets/images/wispr_hero_editorial_1797241861597.jpg"
+                      alt="Warm travertine and ceramic vessels representing balanced peer knowledge exchange"
+                      referrerPolicy="no-referrer"
+                      onError={() => setHeroImgFailed(true)}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-[#DCEBE8] flex items-center justify-center">
+                      <div className="w-32 h-32 rounded-full border border-[#75A9AA]/50 bg-[#075B68]/10" />
+                    </div>
+                  )}
+                </div>
               </div>
+
+              {/* Stage 2 Left-Column Floating Transcript Callout */}
+              <motion.div
+                style={
+                  reducedMotion
+                    ? undefined
+                    : { opacity: leftNoteOpacity, y: leftNoteY }
+                }
+                className="mt-4 rounded-2xl wispr-glass-card p-4 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#DCEBE8] border border-[#BFD5D3] flex items-center justify-center shrink-0">
+                    <FileText className="w-4 h-4 text-[#075B68]" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[#172B30] truncate">
+                      1-on-1 Session Notes &amp; Credit Escrow
+                    </div>
+                    <div className="text-[11px] text-[#425F65] truncate">
+                      Key takeaways archived · atomic ledger settlement
+                    </div>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-mono-tabular font-semibold text-[#075B68] shrink-0">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Verified
+                </span>
+              </motion.div>
             </motion.div>
 
-            {/* Floating Skill Exchange Cards */}
+            {/* Floating Glass Skill Exchange Cards */}
             {cardA && (
               <motion.button
                 type="button"
@@ -266,15 +386,15 @@ function DesktopHeroStage({
                   opacity: { duration: 0.7, delay: 0.44, ease: EDITORIAL_EASE },
                   y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
                 }}
-                className="hidden sm:block text-left absolute -top-4 left-0 lg:-left-4 w-[248px] rounded-2xl wispr-card p-4 hover:border-[#024F45]/45 transition-colors cursor-pointer will-change-transform"
+                className="hidden sm:block text-left absolute -top-2 left-0 lg:-left-4 w-[248px] rounded-2xl wispr-glass-card p-4 hover:border-[#075B68]/45 transition-colors cursor-pointer will-change-transform"
               >
-                <div className="text-xs font-medium text-[#024F45] truncate">{cardA.category}</div>
-                <div className="mt-1 text-sm font-medium text-[#1A1A1A] line-clamp-1">
+                <div className="text-xs font-medium text-[#075B68] truncate">{cardA.category}</div>
+                <div className="mt-1 text-sm font-medium text-[#172B30] line-clamp-1">
                   {cardA.title}
                 </div>
-                <div className="mt-2.5 flex items-center justify-between text-xs text-[#4F5753]">
+                <div className="mt-2.5 flex items-center justify-between text-xs text-[#425F65]">
                   <span className="truncate">{cardA.mentorName}</span>
-                  <span className="font-mono-tabular font-semibold text-[#024F45] shrink-0">
+                  <span className="font-mono-tabular font-semibold text-[#075B68] shrink-0">
                     {cardA.creditPrice} CR
                   </span>
                 </div>
@@ -298,24 +418,24 @@ function DesktopHeroStage({
                   opacity: { duration: 0.7, delay: 0.54, ease: EDITORIAL_EASE },
                   y: { duration: 6.2, delay: 0.6, repeat: Infinity, ease: 'easeInOut' },
                 }}
-                className="hidden sm:block text-left absolute -bottom-5 right-0 w-[256px] rounded-2xl wispr-card p-4 hover:border-[#024F45]/45 transition-colors cursor-pointer will-change-transform"
+                className="hidden sm:block text-left absolute bottom-2 right-0 w-[256px] rounded-2xl wispr-glass-card p-4 hover:border-[#075B68]/45 transition-colors cursor-pointer will-change-transform"
               >
-                <div className="flex items-center justify-between text-xs text-[#639085]">
+                <div className="flex items-center justify-between text-xs text-[#425F65]">
                   <span>{cardB.level}</span>
-                  <span className="inline-flex items-center gap-1 font-mono-tabular font-medium text-[#024F45]">
-                    <Star className="w-3 h-3 fill-[#024F45] text-[#024F45]" />
+                  <span className="inline-flex items-center gap-1 font-mono-tabular font-medium text-[#075B68]">
+                    <Star className="w-3 h-3 fill-[#075B68] text-[#075B68]" />
                     {cardB.ratingAvg.toFixed(1)}
                   </span>
                 </div>
-                <div className="mt-1 text-sm font-medium text-[#1A1A1A] line-clamp-1">
+                <div className="mt-1 text-sm font-medium text-[#172B30] line-clamp-1">
                   {cardB.title}
                 </div>
-                <div className="mt-2.5 flex items-center justify-between text-xs text-[#4F5753]">
+                <div className="mt-2.5 flex items-center justify-between text-xs text-[#425F65]">
                   <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-[#639085]" />
+                    <Clock className="w-3 h-3 text-[#75A9AA]" />
                     {cardB.durationMinutes} min
                   </span>
-                  <span className="font-mono-tabular font-semibold text-[#024F45]">
+                  <span className="font-mono-tabular font-semibold text-[#075B68]">
                     {cardB.creditPrice} CR
                   </span>
                 </div>
@@ -324,7 +444,7 @@ function DesktopHeroStage({
           </div>
         </div>
 
-        {/* Stage 2: Sticky Scroll Chapter ("How SkillSwap Works") */}
+        {/* Stage 2: Sticky Scroll Chapter ("How SkillSwap Works" + Animated Transcript) */}
         <motion.div
           style={
             reducedMotion
@@ -333,43 +453,45 @@ function DesktopHeroStage({
           }
           className="hidden lg:block lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 lg:w-[46%] z-30 pointer-events-auto will-change-transform"
         >
-          <GlassPanel variant="white" className="p-8">
-            <p className="text-xs font-medium tracking-wide text-[#639085] mb-2">
+          <GlassPanel variant="white" className="p-7">
+            <p className="text-xs font-medium tracking-wide text-[#075B68] mb-1.5">
               How SkillSwap Works
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-normal text-[#1A1A1A] leading-tight text-balance">
-              A calm credit exchange built on shared mastery.
+            <h2 className="font-display text-3xl font-normal text-[#172B30] leading-tight text-balance">
+              Focused mentoring with living session notes.
             </h2>
 
-            <div className="mt-7 space-y-6">
+            <SessionTranscriptPanel reducedMotion={reducedMotion} className="mt-5" />
+
+            <div className="mt-5 space-y-4">
               {STORY_PILLARS.map((pillar) => (
                 <div
                   key={pillar.index}
-                  className="pt-5 first:pt-0 border-t first:border-t-0 border-[#D8D8C7]"
+                  className="pt-3.5 first:pt-0 border-t first:border-t-0 border-[#BFD5D3]"
                 >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono-tabular text-xs font-medium text-[#024F45]">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono-tabular text-xs font-medium text-[#075B68]">
                       {pillar.index}
                     </span>
-                    <h3 className="font-display text-xl font-medium text-[#1A1A1A]">
+                    <h3 className="font-display text-lg font-medium text-[#172B30]">
                       {pillar.title}
                     </h3>
                   </div>
-                  <p className="mt-1.5 pl-7 text-sm text-[#4F5753] leading-relaxed">
+                  <p className="mt-1 pl-6 text-xs text-[#425F65] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-7 pt-5 border-t border-[#D8D8C7] flex items-center justify-between">
-              <span className="text-xs text-[#639085]">
+            <div className="mt-5 pt-4 border-t border-[#BFD5D3] flex items-center justify-between">
+              <span className="text-xs text-[#425F65]">
                 Every credit move reconciled to your ledger
               </span>
               <button
                 type="button"
                 onClick={onExploreSkills}
-                className="text-sm font-medium text-[#024F45] hover:text-[#013B33] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="text-sm font-medium text-[#075B68] hover:text-[#054650] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <span>Browse Marketplace</span>
                 <ArrowRight className="w-4 h-4" />
@@ -393,10 +515,10 @@ export function HeroSection({
   const mobileParallax = useTransform(scrollY, [0, 500], [0, 28]);
 
   return (
-    <div id="top" className="bg-[#FEFFEB] border-b border-[#D8D8C7]">
+    <div id="top" className="bg-[#FEFFEB] border-b border-[#BFD5D3]">
       {/* Desktop Sticky Scroll Storytelling */}
       <div className="hidden lg:block">
-        <StickyStorySection stickyHeightClassName="lg:min-h-[205vh]">
+        <StickyStorySection stickyHeightClassName="lg:min-h-[215vh]">
           {(progress, reduced) => (
             <DesktopHeroStage
               progress={progress}
@@ -414,16 +536,16 @@ export function HeroSection({
       <div className="lg:hidden relative overflow-hidden px-4 sm:px-6 pt-28 pb-14 bg-[#FEFFEB]">
         <OrganicLineArtwork reducedMotion={prefersReduced} />
         <div className="relative z-10 mx-auto max-w-3xl">
-          <p className="text-xs sm:text-sm font-medium text-[#024F45] mb-3">
+          <p className="text-xs sm:text-sm font-medium text-[#075B68] mb-3">
             Peer-to-Peer Skill Exchange · Enrolment ID: 2601040003
           </p>
           <AnimatedHeading
             as="h1"
             immediate
             text="Learn together. Grow beyond."
-            className="text-[clamp(2.5rem,9vw,4rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#1A1A1A]"
+            className="text-[clamp(2.5rem,9vw,4rem)] font-normal leading-[1.06] tracking-[-0.02em] text-[#172B30]"
           />
-          <p className="mt-5 text-base text-[#4F5753] leading-relaxed">
+          <p className="mt-5 text-base text-[#425F65] leading-relaxed">
             Share what you know. Discover what you don&apos;t. Exchange skills without exchanging money.
           </p>
 
@@ -434,7 +556,7 @@ export function HeroSection({
               whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.02 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               transition={SPRING_SNAPPY}
-              className="wispr-btn-sheen inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB] text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="wispr-btn-sheen inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#075B68] hover:bg-[#054650] text-[#FEFFEB] text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>Explore Skills</span>
               <ArrowRight className="w-4 h-4" />
@@ -445,7 +567,7 @@ export function HeroSection({
               whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.015 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               transition={SPRING_SNAPPY}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#D8D8C7] text-[#1A1A1A] text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-[#BFD5D3] text-[#172B30] text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer"
             >
               <span>How It Works</span>
             </motion.button>
@@ -457,7 +579,7 @@ export function HeroSection({
           >
             <img
               src="/src/assets/images/wispr_hero_editorial_1797241861597.jpg"
-              alt="Warm travertine and deep green vessels representing balanced peer knowledge exchange"
+              alt="Warm travertine and ceramic vessels representing balanced peer knowledge exchange"
               referrerPolicy="no-referrer"
               className="w-full aspect-[16/9] object-cover rounded-xl"
             />
@@ -465,26 +587,29 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* How It Works Mobile/Tablet Anchor Section */}
+      {/* How It Works & Animated Session Transcript Mobile/Tablet Section */}
       <section
         id="how-it-works"
-        className="lg:hidden bg-[#FAFBE3] px-4 sm:px-6 py-12 border-t border-[#D8D8C7]"
+        className="lg:hidden bg-[#DCEBE8]/55 px-4 sm:px-6 py-12 border-t border-[#BFD5D3]"
       >
         <div className="mx-auto max-w-3xl space-y-5">
-          <p className="text-xs font-medium text-[#639085]">How SkillSwap Works</p>
-          <h2 className="font-display text-3xl font-normal text-[#1A1A1A] text-balance">
-            A calm credit exchange built on shared mastery.
+          <p className="text-xs font-medium text-[#075B68]">How SkillSwap Works</p>
+          <h2 className="font-display text-3xl font-normal text-[#172B30] text-balance">
+            Focused mentoring with living session notes.
           </h2>
+
+          <SessionTranscriptPanel reducedMotion={prefersReduced} />
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             {STORY_PILLARS.map((pillar) => (
               <GlassPanel key={pillar.index} variant="white" className="p-5">
-                <div className="font-mono-tabular text-xs font-medium text-[#024F45]">
+                <div className="font-mono-tabular text-xs font-medium text-[#075B68]">
                   {pillar.index}
                 </div>
-                <h3 className="mt-2 font-display text-lg font-medium text-[#1A1A1A]">
+                <h3 className="mt-2 font-display text-lg font-medium text-[#172B30]">
                   {pillar.title}
                 </h3>
-                <p className="mt-1.5 text-xs text-[#4F5753] leading-relaxed">
+                <p className="mt-1.5 text-xs text-[#425F65] leading-relaxed">
                   {pillar.description}
                 </p>
               </GlassPanel>

@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+*.db
+*.db-journal
+.env
+.env.local
+.env.*.local
+server.ts
+server
+*.log

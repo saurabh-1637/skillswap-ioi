@@ -32,7 +32,7 @@ export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
             className={`pointer-events-auto rounded-2xl p-4 flex items-start gap-3 shadow-2xl border ${
               toast.kind === 'error'
                 ? 'bg-white border-rose-300 text-rose-900'
-                : 'bg-[#024F45] border-[#639085] text-[#FEFFEB]'
+                : 'bg-[#075B68] border-[#75A9AA] text-[#FEFFEB]'
             }`}
           >
             {toast.kind === 'error' ? (

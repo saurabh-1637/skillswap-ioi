@@ -19,29 +19,29 @@ function getLedgerMeta(type: LedgerEntry['type']) {
       return {
         label: 'Mentor Earning',
         icon: ArrowDownLeft,
-        badgeClass: 'text-[#024F45]',
-        iconWrap: 'bg-[#EAF0EC] border-[#D8D8C7]',
+        badgeClass: 'text-[#075B68]',
+        iconWrap: 'bg-[#DCEBE8] border-[#BFD5D3]',
       };
     case 'full_refund':
       return {
         label: 'Full Refund',
         icon: RotateCcw,
-        badgeClass: 'text-[#024F45]',
-        iconWrap: 'bg-[#FAFBE3] border-[#D8D8C7]',
+        badgeClass: 'text-[#075B68]',
+        iconWrap: 'bg-[#EDF5F3] border-[#BFD5D3]',
       };
     case 'partial_refund':
       return {
         label: '50% Late-Cancel Refund',
         icon: RotateCcw,
-        badgeClass: 'text-[#639085]',
-        iconWrap: 'bg-[#FAFBE3] border-[#D8D8C7]',
+        badgeClass: 'text-[#425F65]',
+        iconWrap: 'bg-[#EDF5F3] border-[#BFD5D3]',
       };
     default:
       return {
         label: 'Booking Debit',
         icon: ArrowUpRight,
-        badgeClass: 'text-[#4F5753]',
-        iconWrap: 'bg-[#F5F6E4] border-[#D8D8C7]',
+        badgeClass: 'text-[#425F65]',
+        iconWrap: 'bg-[#FEFFEB] border-[#BFD5D3]',
       };
   }
 }
@@ -62,32 +62,32 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
   return (
     <SectionTransition
       id="wallet"
-      className="relative bg-[#FAFBE3] text-[#1A1A1A] py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-[#D8D8C7]"
+      className="relative bg-[#DCEBE8]/55 text-[#172B30] py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-[#BFD5D3]"
     >
       <div className="mx-auto max-w-[1320px]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
             <ScrollReveal yOffset={14}>
-              <p className="text-sm font-medium text-[#639085] mb-3">02. Skill Credit Wallet</p>
+              <p className="text-sm font-medium text-[#075B68] mb-3">02. Skill Credit Wallet</p>
             </ScrollReveal>
             <AnimatedHeading
               as="h2"
               text="Transparent credit flow reconciled to the ledger."
-              className="text-[clamp(2.2rem,3.8vw,3.35rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#1A1A1A] max-w-2xl"
+              className="text-[clamp(2.2rem,3.8vw,3.35rem)] font-normal leading-[1.08] tracking-[-0.015em] text-[#172B30] max-w-2xl"
             />
           </div>
 
           {recon && (
             <ScrollReveal yOffset={14}>
-              <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#D8D8C7] text-xs text-[#1A1A1A]">
+              <div className="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-xl bg-white border border-[#BFD5D3] text-xs text-[#172B30]">
                 <CheckCircle2
-                  className={`w-4 h-4 shrink-0 ${recon.isReconciled ? 'text-[#024F45]' : 'text-amber-700'}`}
+                  className={`w-4 h-4 shrink-0 ${recon.isReconciled ? 'text-[#075B68]' : 'text-amber-700'}`}
                 />
                 <span className="font-medium">
                   {recon.isReconciled ? 'Ledger Reconciled' : 'Reconciliation Check'}
                 </span>
-                <span aria-hidden="true" className="text-[#D8D8C7]">·</span>
-                <span className="font-mono-tabular text-[#024F45]">
+                <span aria-hidden="true" className="text-[#BFD5D3]">·</span>
+                <span className="font-mono-tabular text-[#075B68]">
                   Start {recon.startingBalance}{' '}
                   {recon.ledgerSum >= 0
                     ? `+ ${recon.ledgerSum}`
@@ -99,12 +99,12 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
           )}
         </div>
 
-        {/* Forest-Green Balance Panel + Clean Ivory/White Ledger */}
+        {/* Deep Blue-Teal Balance Panel + Crisp White Transaction Ledger */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Forest Green Balance Panel */}
+          {/* Primary Blue-Teal Balance Panel */}
           <ScrollReveal yOffset={20} className="lg:col-span-5">
             <GlassPanel variant="forest" className="p-5 sm:p-8">
-              <div className="flex items-center justify-between text-xs text-[#FEFFEB]/75">
+              <div className="flex items-center justify-between text-xs text-[#FEFFEB]/80">
                 <span>Active Member Wallet</span>
                 <span className="font-mono-tabular text-[#FEFFEB]">
                   ID {member?.enrolmentId ?? '2601040003'}
@@ -112,23 +112,23 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
               </div>
 
               <div className="mt-5">
-                <div className="text-sm text-[#FEFFEB]/80">Available Balance</div>
+                <div className="text-sm text-[#DCEBE8]">Available Balance</div>
                 <div className="mt-1 font-display text-5xl sm:text-6xl font-normal tracking-tight text-[#FFFFFF]">
                   <SmoothCounter value={member?.credits ?? 0} suffix=" CR" />
                 </div>
               </div>
 
               {/* Earned vs Spent Split */}
-              <div className="mt-8 grid grid-cols-2 gap-4 pt-6 border-t border-[#639085]/45">
+              <div className="mt-8 grid grid-cols-2 gap-4 pt-6 border-t border-[#75A9AA]/45">
                 <div>
-                  <div className="text-xs text-[#FEFFEB]/75">Earned Credits</div>
+                  <div className="text-xs text-[#DCEBE8]">Earned Credits</div>
                   <div className="mt-1 text-2xl font-medium text-[#FFFFFF]">
                     +<SmoothCounter value={earned} suffix=" CR" />
                   </div>
                 </div>
                 <div>
-                  <div className="text-xs text-[#FEFFEB]/75">Net Spent Credits</div>
-                  <div className="mt-1 text-2xl font-medium text-[#FEFFEB]/90">
+                  <div className="text-xs text-[#DCEBE8]">Net Spent Credits</div>
+                  <div className="mt-1 text-2xl font-medium text-[#FEFFEB]/95">
                     -<SmoothCounter value={spent} suffix=" CR" />
                   </div>
                 </div>
@@ -137,7 +137,7 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
               {/* Animated Progress Indicators */}
               <div className="mt-6 space-y-3">
                 <div>
-                  <div className="flex justify-between text-xs text-[#FEFFEB]/80 mb-1.5">
+                  <div className="flex justify-between text-xs text-[#DCEBE8] mb-1.5">
                     <span>Earned Share</span>
                     <span className="font-mono-tabular">{earnedRatio}%</span>
                   </div>
@@ -154,7 +154,7 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-xs text-[#FEFFEB]/80 mb-1.5">
+                  <div className="flex justify-between text-xs text-[#DCEBE8] mb-1.5">
                     <span>Learning Investment</span>
                     <span className="font-mono-tabular">{spentRatio}%</span>
                   </div>
@@ -165,14 +165,14 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
                       viewport={{ once: true }}
                       transition={{ duration: 0.7, delay: 0.1, ease: EDITORIAL_EASE }}
                       style={{ width: `${spentRatio}%` }}
-                      className="h-full origin-left rounded-full bg-[#639085]"
+                      className="h-full origin-left rounded-full bg-[#75A9AA]"
                     />
                   </div>
                 </div>
               </div>
 
               {recon && (
-                <div className="mt-6 pt-5 border-t border-[#639085]/45 text-xs text-[#FEFFEB]/80 flex items-center justify-between">
+                <div className="mt-6 pt-5 border-t border-[#75A9AA]/45 text-xs text-[#DCEBE8] flex items-center justify-between">
                   <span>Starting member balance</span>
                   <span className="font-mono-tabular font-medium text-[#FFFFFF]">
                     {recon.startingBalance} CR
@@ -185,16 +185,16 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
           {/* Right Clean White Transaction Ledger */}
           <ScrollReveal yOffset={20} delay={0.08} className="lg:col-span-7">
             <div className="wispr-card rounded-[22px] overflow-hidden">
-              <div className="px-4 sm:px-6 py-5 border-b border-[#D8D8C7] flex items-center justify-between gap-3">
+              <div className="px-4 sm:px-6 py-5 border-b border-[#BFD5D3] flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-display text-2xl font-normal text-[#1A1A1A]">
+                  <h3 className="font-display text-2xl font-normal text-[#172B30]">
                     Transaction History
                   </h3>
-                  <p className="text-xs text-[#639085] mt-0.5">
+                  <p className="text-xs text-[#425F65] mt-0.5">
                     Every booking debit, refund, and mentor earning
                   </p>
                 </div>
-                <span className="font-mono-tabular text-xs font-medium text-[#024F45] shrink-0">
+                <span className="font-mono-tabular text-xs font-medium text-[#075B68] shrink-0">
                   {ledger.length} entries
                 </span>
               </div>
@@ -202,15 +202,15 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
               {isLoading ? (
                 <div className="p-4 sm:p-6 space-y-3">
                   {[0, 1, 2].map((i) => (
-                    <div key={i} className="h-14 rounded-xl bg-[#FAFBE3] animate-pulse" />
+                    <div key={i} className="h-14 rounded-xl bg-[#DCEBE8]/60 animate-pulse" />
                   ))}
                 </div>
               ) : ledger.length === 0 ? (
-                <div className="p-10 text-center text-sm text-[#4F5753]">
+                <div className="p-10 text-center text-sm text-[#425F65]">
                   No ledger activity recorded yet for this member.
                 </div>
               ) : (
-                <div className="divide-y divide-[#D8D8C7]/70 max-h-[460px] overflow-y-auto">
+                <div className="divide-y divide-[#BFD5D3]/70 max-h-[460px] overflow-y-auto">
                   {ledger.map((entry, idx) => {
                     const meta = getLedgerMeta(entry.type);
                     const Icon = meta.icon;
@@ -240,17 +240,17 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
                             <Icon className={`w-4 h-4 ${meta.badgeClass}`} />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-xs sm:text-sm text-[#1A1A1A] font-medium line-clamp-2 sm:truncate">
+                            <div className="text-xs sm:text-sm text-[#172B30] font-medium line-clamp-2 sm:truncate">
                               {entry.description}
                             </div>
-                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#639085]">
+                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#425F65]">
                               <span className={`font-medium ${meta.badgeClass}`}>{meta.label}</span>
                               <span aria-hidden="true">·</span>
                               <span className="font-mono-tabular">{formattedDate}</span>
                               {entry.bookingId && (
                                 <>
                                   <span aria-hidden="true">·</span>
-                                  <span className="font-mono-tabular text-[#1A1A1A]/75">
+                                  <span className="font-mono-tabular text-[#172B30]/75">
                                     {entry.bookingId}
                                   </span>
                                 </>
@@ -262,12 +262,12 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
                         <div className="text-right shrink-0">
                           <div
                             className={`font-mono-tabular text-sm font-semibold ${
-                              isPositive ? 'text-[#024F45]' : 'text-[#1A1A1A]'
+                              isPositive ? 'text-[#075B68]' : 'text-[#172B30]'
                             }`}
                           >
                             {isPositive ? `+${entry.amount}` : entry.amount} CR
                           </div>
-                          <div className="font-mono-tabular text-[11px] text-[#639085]">
+                          <div className="font-mono-tabular text-[11px] text-[#425F65]">
                             Bal {entry.balanceAfter} CR
                           </div>
                         </div>

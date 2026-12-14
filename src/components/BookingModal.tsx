@@ -82,7 +82,7 @@ export function BookingModal({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#1A1A1A]/55 backdrop-blur-sm"
+        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#172B30]/55 backdrop-blur-sm"
         onClick={onClose}
       >
         <motion.div
@@ -94,16 +94,16 @@ export function BookingModal({
           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
           transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
           onClick={(e) => e.stopPropagation()}
-          className="w-full max-w-xl rounded-[24px] bg-[#FEFFEB] border border-[#D8D8C7] p-5 sm:p-7 text-[#1A1A1A] shadow-[0_28px_60px_-16px_rgba(2,79,69,0.28)] max-h-[90vh] overflow-y-auto"
+          className="w-full max-w-xl rounded-[24px] bg-[#FEFFEB] border border-[#BFD5D3] p-5 sm:p-7 text-[#172B30] shadow-[0_28px_60px_-16px_rgba(7,91,104,0.3)] max-h-[90vh] overflow-y-auto"
         >
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <div className="text-xs font-medium text-[#639085]">
+              <div className="text-xs font-medium text-[#425F65]">
                 {offer.category} · {offer.level} · {offer.durationMinutes} min
               </div>
               <h3
                 id="booking-modal-title"
-                className="mt-1 font-display text-2xl sm:text-3xl font-normal text-[#1A1A1A]"
+                className="mt-1 font-display text-2xl sm:text-3xl font-normal text-[#172B30]"
               >
                 {offer.title}
               </h3>
@@ -112,14 +112,14 @@ export function BookingModal({
               type="button"
               onClick={onClose}
               aria-label="Close booking dialog"
-              className="p-2 rounded-xl bg-white hover:bg-[#FAFBE3] border border-[#D8D8C7] text-[#4F5753] hover:text-[#1A1A1A] cursor-pointer shrink-0"
+              className="p-2 rounded-xl bg-white hover:bg-[#DCEBE8]/65 border border-[#BFD5D3] text-[#425F65] hover:text-[#172B30] cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           {/* Mentor & Price Summary */}
-          <div className="mt-5 flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#D8D8C7]">
+          <div className="mt-5 flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#BFD5D3]">
             <div className="flex items-center gap-3 min-w-0">
               <MemberAvatar
                 name={offer.mentorName}
@@ -128,24 +128,24 @@ export function BookingModal({
                 theme="light"
               />
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#1A1A1A] truncate">
+                <div className="text-sm font-semibold text-[#172B30] truncate">
                   {offer.mentorName}
                 </div>
-                <div className="text-xs text-[#639085] truncate">{offer.mentorRole}</div>
+                <div className="text-xs text-[#425F65] truncate">{offer.mentorRole}</div>
               </div>
             </div>
             <div className="text-right shrink-0">
-              <div className="font-mono-tabular text-xl font-semibold text-[#024F45]">
+              <div className="font-mono-tabular text-xl font-semibold text-[#075B68]">
                 {offer.creditPrice} CR
               </div>
-              <div className="text-[11px] text-[#639085]">Held until completion</div>
+              <div className="text-[11px] text-[#425F65]">Held until completion</div>
             </div>
           </div>
 
           {/* Time Slot Selector */}
           <div className="mt-6">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#1A1A1A] mb-3">
-              <Calendar className="w-3.5 h-3.5 text-[#024F45]" />
+            <div className="flex items-center gap-2 text-xs font-medium text-[#172B30] mb-3">
+              <Calendar className="w-3.5 h-3.5 text-[#075B68]" />
               <span>Choose an available session slot</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -161,21 +161,21 @@ export function BookingModal({
                     onClick={() => setSelectedSlotId(slot.id)}
                     className={`p-3 rounded-xl text-left border transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
                       selected && !unavailable
-                        ? 'bg-[#024F45] border-[#024F45] text-[#FEFFEB]'
-                        : 'bg-white border-[#D8D8C7] text-[#1A1A1A] hover:border-[#639085]'
+                        ? 'bg-[#075B68] border-[#075B68] text-[#FEFFEB]'
+                        : 'bg-white border-[#BFD5D3] text-[#172B30] hover:border-[#75A9AA]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-medium truncate">{slot.label}</span>
                       <Clock
                         className={`w-3.5 h-3.5 shrink-0 ${
-                          selected && !unavailable ? 'text-[#FEFFEB]/80' : 'text-[#639085]'
+                          selected && !unavailable ? 'text-[#FEFFEB]/80' : 'text-[#75A9AA]'
                         }`}
                       />
                     </div>
                     <div
                       className={`mt-1 text-[11px] ${
-                        selected && !unavailable ? 'text-[#FEFFEB]/80' : 'text-[#639085]'
+                        selected && !unavailable ? 'text-[#FEFFEB]/80' : 'text-[#425F65]'
                       }`}
                     >
                       {slot.booked
@@ -191,8 +191,8 @@ export function BookingModal({
           </div>
 
           {/* Booking Validation Checks */}
-          <div className="mt-6 p-4 rounded-2xl bg-white border border-[#D8D8C7]">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#024F45] mb-3">
+          <div className="mt-6 p-4 rounded-2xl bg-[#DCEBE8]/55 border border-[#BFD5D3]">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#075B68] mb-3">
               <ShieldCheck className="w-4 h-4" />
               <span>Booking Validation Checks</span>
             </div>
@@ -200,11 +200,11 @@ export function BookingModal({
               {rules.map((rule) => (
                 <div key={rule.label} className="flex items-center gap-2 text-xs">
                   {rule.passed ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#024F45] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#075B68] shrink-0" />
                   ) : (
                     <AlertCircle className="w-3.5 h-3.5 text-amber-700 shrink-0" />
                   )}
-                  <span className={rule.passed ? 'text-[#1A1A1A]' : 'text-amber-800 font-medium'}>
+                  <span className={rule.passed ? 'text-[#172B30]' : 'text-amber-800 font-medium'}>
                     {rule.label}
                   </span>
                 </div>
@@ -230,7 +230,7 @@ export function BookingModal({
               whileHover={prefersReduced ? undefined : { y: -1 }}
               whileTap={prefersReduced ? undefined : { scale: 0.97 }}
               transition={SPRING_SNAPPY}
-              className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAFBE3] border border-[#D8D8C7] text-sm font-medium text-[#1A1A1A] cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#DCEBE8]/55 border border-[#BFD5D3] text-sm font-medium text-[#172B30] cursor-pointer"
             >
               Cancel
             </motion.button>
@@ -243,8 +243,8 @@ export function BookingModal({
               onClick={() => onConfirmBook(offer.id, selectedSlotId)}
               className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 ${
                 allChecksPass
-                  ? 'wispr-btn-sheen bg-[#024F45] hover:bg-[#013B33] text-[#FEFFEB]'
-                  : 'bg-[#D8D8C7] text-[#1A1A1A] hover:bg-[#C9C9B6]'
+                  ? 'wispr-btn-sheen bg-[#075B68] hover:bg-[#054650] text-[#FEFFEB]'
+                  : 'bg-[#DCEBE8] text-[#172B30] hover:bg-[#C6DDD9]'
               }`}
             >
               {isSubmitting

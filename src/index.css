@@ -3,10 +3,11 @@
 @layer base {
   :root {
     --bg-ivory: #FEFFEB;
-    --forest-primary: #024F45;
-    --sage-secondary: #639085;
-    --stone-border: #D8D8C7;
-    --ink-text: #1A1A1A;
+    --teal-primary: #075B68;
+    --teal-secondary: #75A9AA;
+    --light-surface: #DCEBE8;
+    --border-teal: #BFD5D3;
+    --ink-text: #172B30;
     --surface-white: #FFFFFF;
 
     --font-display: 'EB Garamond', Georgia, serif;
@@ -40,55 +41,64 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Wispr Flow-inspired warm ivory frosted header & overlays */
+/* Wispr Notetaker-inspired warm ivory & mist-teal frosted header & glass panels */
 .wispr-ivory-glass {
   background: rgba(254, 255, 235, 0.86);
   backdrop-filter: blur(18px) saturate(135%);
   -webkit-backdrop-filter: blur(18px) saturate(135%);
-  border: 1px solid #D8D8C7;
-  box-shadow: 0 12px 32px -16px rgba(2, 79, 69, 0.12);
+  border: 1px solid #C6D9D7;
+  box-shadow: 0 12px 32px -16px rgba(7, 91, 104, 0.16);
+}
+
+/* Floating glass UI card */
+.wispr-glass-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border: 1px solid rgba(117, 169, 170, 0.35);
+  box-shadow: 0 18px 40px -22px rgba(7, 91, 104, 0.24);
 }
 
 /* Clean white editorial card */
 .wispr-card {
   background-color: #FFFFFF;
-  border: 1px solid #D8D8C7;
-  box-shadow: 0 10px 28px -18px rgba(26, 26, 26, 0.14);
+  border: 1px solid #C6D9D7;
+  box-shadow: 0 12px 28px -18px rgba(23, 43, 48, 0.14);
 }
 
-/* Deep forest green editorial surface */
+/* Deep blue-teal editorial surface */
 .wispr-forest-panel {
-  background-color: #024F45;
-  border: 1px solid rgba(99, 144, 133, 0.45);
-  box-shadow: 0 22px 44px -20px rgba(2, 79, 69, 0.42);
+  background-color: #075B68;
+  border: 1px solid rgba(117, 169, 170, 0.5);
+  box-shadow: 0 24px 48px -20px rgba(7, 91, 104, 0.44);
 }
 
-/* Warm ivory tinted surface */
+/* Soft mist-teal surface */
 .wispr-ivory-panel {
-  background-color: #FAFBE3;
-  border: 1px solid #D8D8C7;
+  background-color: #DCEBE8;
+  border: 1px solid #B7CECC;
 }
 
 /* Crisp form inputs */
 .wispr-input {
   background-color: #FFFFFF;
-  border: 1px solid #D8D8C7;
-  color: #1A1A1A;
+  border: 1px solid #BBD3D0;
+  color: #172B30;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .wispr-input:focus,
 .wispr-input:focus-within {
   outline: none;
-  border-color: #024F45;
-  box-shadow: 0 0 0 3px rgba(2, 79, 69, 0.1);
+  border-color: #075B68;
+  box-shadow: 0 0 0 3px rgba(7, 91, 104, 0.12);
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-/* Subtle diagonal sheen sweep on forest primary CTA buttons */
+/* Subtle diagonal sheen sweep on primary blue-teal CTA buttons */
 .wispr-btn-sheen {
   position: relative;
   overflow: hidden;
@@ -102,7 +112,7 @@
   background: linear-gradient(
     110deg,
     transparent 0%,
-    rgba(254, 255, 235, 0.24) 50%,
+    rgba(254, 255, 235, 0.26) 50%,
     transparent 100%
   );
   transform: skewX(-18deg) translateX(-140%);
@@ -123,4 +133,3 @@
 .wispr-scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
-

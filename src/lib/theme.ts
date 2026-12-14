@@ -1,14 +1,14 @@
 export const WISPR_THEME = {
   colors: {
     ivory: '#FEFFEB',
-    ivorySoft: '#FAFBE3',
-    forest: '#024F45',
-    forestHover: '#013B33',
-    sage: '#639085',
-    sageSoft: '#EAF0EC',
-    stone: '#D8D8C7',
-    ink: '#1A1A1A',
-    mutedInk: '#4F5753',
+    surfaceSoft: '#F3F8F6',
+    lightSurface: '#DCEBE8',
+    primary: '#075B68',
+    primaryHover: '#054650',
+    secondary: '#75A9AA',
+    border: '#BDD4D2',
+    text: '#172B30',
+    mutedText: '#48666D',
     white: '#FFFFFF',
   },
   fonts: {

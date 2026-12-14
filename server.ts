@@ -122,6 +122,10 @@ export function createApiApp(): express.Express {
   app.use('/api', (req, res, next) => {
     const origin = req.headers.origin;
     const allowedOrigin = process.env.APP_URL;
+    const extraOrigins = `${process.env.CORS_ORIGINS ?? ''},${process.env.FRONTEND_URL ?? ''}`
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
     if (origin) {
       const host = req.headers.host;
       const isSameHost =
@@ -130,7 +134,7 @@ export function createApiApp(): express.Express {
           origin === `http://${host}` ||
           origin.startsWith('http://localhost:') ||
           origin.startsWith('http://127.0.0.1:'));
-      const isAppUrl = allowedOrigin && origin === allowedOrigin;
+      const isAppUrl = (allowedOrigin && origin === allowedOrigin) || extraOrigins.includes(origin);
       if (isSameHost || isAppUrl) {
         res.setHeader('Access-Control-Allow-Origin', origin);
         res.setHeader('Vary', 'Origin');

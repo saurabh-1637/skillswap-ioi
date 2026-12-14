@@ -18,9 +18,10 @@ import { MentorDeskSection } from './components/MentorDeskSection.tsx';
 import { BookingModal } from './components/BookingModal.tsx';
 import { ToastBanner, type ToastNotice } from './components/ToastBanner.tsx';
 import { SkillSwapLogo } from './components/ui/SkillSwapLogo.tsx';
+import { buildApiUrl } from './lib/api.ts';
 
 async function apiJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(buildApiUrl(url), {
     ...init,
     headers: {
       'Content-Type': 'application/json',
@@ -337,7 +338,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FEFFEB] text-[#1A1A1A] selection:bg-[#024F45] selection:text-[#FEFFEB]">
+      <div className="min-h-screen bg-[#FEFFEB] text-[#172B30] selection:bg-[#075B68] selection:text-[#FEFFEB]">
         <ScrollProgress />
 
         <Navbar
@@ -398,18 +399,18 @@ export default function App() {
         </main>
 
         {/* Quiet Editorial Footer */}
-        <footer className="bg-[#FEFFEB] border-t border-[#D8D8C7] py-10 px-4 sm:px-6 lg:px-10 text-xs text-[#4F5753]">
+        <footer className="bg-[#FEFFEB] border-t border-[#BFD5D3] py-10 px-4 sm:px-6 lg:px-10 text-xs text-[#425F65]">
           <div className="mx-auto max-w-[1320px] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 font-display text-lg font-medium text-[#024F45]">
+              <span className="inline-flex items-center gap-2 font-display text-lg font-medium text-[#075B68]">
                 <SkillSwapLogo size={24} />
                 <span>SkillSwap</span>
               </span>
-              <span aria-hidden="true" className="text-[#D8D8C7]">·</span>
-              <span className="font-mono-tabular font-medium text-[#024F45]">
+              <span aria-hidden="true" className="text-[#BFD5D3]">·</span>
+              <span className="font-mono-tabular font-medium text-[#075B68]">
                 Enrolment ID: {activeMember?.enrolmentId ?? '2601040003'}
               </span>
-              <span aria-hidden="true" className="text-[#D8D8C7]">·</span>
+              <span aria-hidden="true" className="text-[#BFD5D3]">·</span>
               <span>Peer-to-peer knowledge exchange</span>
             </div>
 
@@ -417,14 +418,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => scrollToSection('marketplace')}
-                className="hover:text-[#024F45] transition-colors cursor-pointer"
+                className="hover:text-[#075B68] transition-colors cursor-pointer"
               >
                 Marketplace
               </button>
               <button
                 type="button"
                 onClick={() => scrollToSection('wallet')}
-                className="hover:text-[#024F45] transition-colors cursor-pointer"
+                className="hover:text-[#075B68] transition-colors cursor-pointer"
               >
                 Wallet
               </button>
@@ -432,7 +433,7 @@ export default function App() {
                 type="button"
                 onClick={handleResetDemo}
                 disabled={isResetting}
-                className="font-medium text-[#024F45] hover:underline transition-colors cursor-pointer disabled:opacity-50"
+                className="font-medium text-[#075B68] hover:underline transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isResetting ? 'Resetting...' : 'Reset Demo Data'}
               </button>

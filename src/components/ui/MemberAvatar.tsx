@@ -30,8 +30,8 @@ export function MemberAvatar({
 
   const fallbackPalette =
     theme === 'forest'
-      ? 'bg-[#639085]/30 text-[#FEFFEB] border border-[#FEFFEB]/25'
-      : 'bg-[#EAF0EC] text-[#024F45] border border-[#D8D8C7]';
+      ? 'bg-[#75A9AA]/30 text-[#FEFFEB] border border-[#FEFFEB]/25'
+      : 'bg-[#DCEBE8] text-[#075B68] border border-[#BFD5D3]';
 
   if (avatarUrl && !failed) {
     return (
@@ -41,7 +41,7 @@ export function MemberAvatar({
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}
         className={`${dims} rounded-full object-cover shrink-0 border ${
-          theme === 'forest' ? 'border-[#FEFFEB]/30' : 'border-[#D8D8C7]'
+          theme === 'forest' ? 'border-[#FEFFEB]/30' : 'border-[#BFD5D3]'
         }`}
       />
     );

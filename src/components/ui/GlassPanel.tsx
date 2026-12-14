@@ -15,8 +15,8 @@ export function GlassPanel({
     variant === 'forest'
       ? 'wispr-forest-panel text-[#FEFFEB]'
       : variant === 'ivory'
-        ? 'wispr-ivory-glass text-[#1A1A1A]'
-        : 'wispr-card text-[#1A1A1A]';
+        ? 'wispr-ivory-glass text-[#172B30]'
+        : 'wispr-card text-[#172B30]';
 
   return (
     <div className={`rounded-[22px] ${surfaceClass} ${className}`}>
