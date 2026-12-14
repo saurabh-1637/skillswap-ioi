@@ -27,11 +27,35 @@ function resolveDbPath(): string {
     }
     return path.resolve(custom);
   }
-  const dataDir = path.resolve(process.cwd(), 'data');
-  if (!fs.existsSync(dataDir)) {
-    fs.mkdirSync(dataDir, { recursive: true });
+
+  const isServerless = Boolean(
+    process.env.VERCEL ||
+      process.env.VERCEL_ENV ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME ||
+      process.env.LAMBDA_TASK_ROOT
+  );
+
+  if (isServerless) {
+    const tmpDir = '/tmp/skillswap-data';
+    try {
+      if (!fs.existsSync(tmpDir)) {
+        fs.mkdirSync(tmpDir, { recursive: true });
+      }
+      return path.join(tmpDir, 'skillswap.db');
+    } catch {
+      return ':memory:';
+    }
   }
-  return path.join(dataDir, 'skillswap.db');
+
+  const dataDir = path.resolve(process.cwd(), 'data');
+  try {
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
+    }
+    return path.join(dataDir, 'skillswap.db');
+  } catch {
+    return ':memory:';
+  }
 }
 
 const DB_PATH = resolveDbPath();
@@ -40,7 +64,11 @@ const db = new DatabaseSync(DB_PATH);
 function initSchema(): void {
   db.exec('PRAGMA foreign_keys = ON;');
   if (DB_PATH !== ':memory:') {
-    db.exec('PRAGMA journal_mode = WAL;');
+    try {
+      db.exec('PRAGMA journal_mode = WAL;');
+    } catch {
+      // Some read-only/ephemeral mounts may not support WAL; fallback to default journal mode
+    }
   }
 
   // Detect legacy schema (missing reviews table or refundedCredits column) and recreate cleanly

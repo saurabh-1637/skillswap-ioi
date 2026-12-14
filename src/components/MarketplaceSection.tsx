@@ -35,6 +35,8 @@ interface MarketplaceSectionProps {
   offers: SkillOffer[];
   activeMember: Member | null;
   isLoading: boolean;
+  errorMessage?: string | null;
+  onRetry?: () => void;
   search: string;
   category: string;
   level: string;
@@ -198,6 +200,8 @@ export function MarketplaceSection({
   offers,
   activeMember,
   isLoading,
+  errorMessage,
+  onRetry,
   search,
   category,
   level,
@@ -500,6 +504,26 @@ export function MarketplaceSection({
                   <div className="h-10 w-full rounded-xl bg-[#DCEBE8]" />
                 </div>
               ))}
+            </div>
+          ) : errorMessage && offers.length === 0 ? (
+            <div className="wispr-card rounded-[22px] p-12 text-center">
+              <p className="font-display text-3xl font-normal text-[#172B30]">
+                Unable to load skill marketplace
+              </p>
+              <p className="mt-2 text-sm text-[#425F65] max-w-xl mx-auto">
+                {errorMessage}
+              </p>
+              {onRetry && (
+                <motion.button
+                  type="button"
+                  whileHover={prefersReduced ? undefined : { y: -1.5, scale: 1.02 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+                  onClick={onRetry}
+                  className="wispr-btn-sheen mt-6 px-5 py-2.5 rounded-xl bg-[#075B68] text-[#FEFFEB] text-sm font-medium cursor-pointer"
+                >
+                  Retry Connection
+                </motion.button>
+              )}
             </div>
           ) : offers.length === 0 ? (
             <div className="wispr-card rounded-[22px] p-12 text-center">

@@ -28,6 +28,12 @@ async function apiJson<T>(url: string, init?: RequestInit): Promise<T> {
       ...(init?.headers ?? {}),
     },
   });
+  const contentType = res.headers.get('content-type') ?? '';
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      `API endpoint returned non-JSON response (${res.status}). Check /api deployment or VITE_API_URL.`
+    );
+  }
   const data = (await res.json()) as T & { error?: string };
   if (!res.ok) {
     throw new Error(data.error ?? `Request failed (${res.status})`);
@@ -50,6 +56,7 @@ export default function App() {
   const [wallet, setWallet] = useState<WalletSummary | null>(null);
 
   const [isOffersLoading, setIsOffersLoading] = useState(true);
+  const [offersError, setOffersError] = useState<string | null>(null);
   const [isAccountLoading, setIsAccountLoading] = useState(true);
   const [isResetting, setIsResetting] = useState(false);
 
@@ -87,6 +94,7 @@ export default function App() {
 
   const loadOffers = useCallback(async () => {
     setIsOffersLoading(true);
+    setOffersError(null);
     try {
       const qs = new URLSearchParams();
       if (search.trim()) qs.set('search', search.trim());
@@ -96,7 +104,9 @@ export default function App() {
       const data = await apiJson<{ offers: SkillOffer[] }>(`/api/offers?${qs.toString()}`);
       setOffers(data.offers);
     } catch (err) {
-      showToast('error', err instanceof Error ? err.message : 'Unable to load offers.');
+      const msg = err instanceof Error ? err.message : 'Unable to load offers.';
+      setOffersError(msg);
+      showToast('error', msg);
     } finally {
       setIsOffersLoading(false);
     }
@@ -366,6 +376,8 @@ export default function App() {
             offers={offers}
             activeMember={activeMember}
             isLoading={isOffersLoading}
+            errorMessage={offersError}
+            onRetry={loadOffers}
             search={search}
             category={category}
             level={level}
