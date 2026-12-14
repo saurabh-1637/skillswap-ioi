@@ -5,6 +5,7 @@ import { AnimatedHeading } from './motion/AnimatedHeading.tsx';
 import { ScrollReveal } from './motion/ScrollReveal.tsx';
 import { SectionTransition } from './motion/SectionTransition.tsx';
 import { SmoothCounter } from './motion/SmoothCounter.tsx';
+import { CreditCardLogo } from './ui/CreditCardLogo.tsx';
 import { GlassPanel } from './ui/GlassPanel.tsx';
 import { EDITORIAL_EASE } from '../lib/motionConfig.ts';
 
@@ -105,7 +106,10 @@ export function WalletSection({ wallet, isLoading }: WalletSectionProps) {
           <ScrollReveal yOffset={20} className="lg:col-span-5">
             <GlassPanel variant="forest" className="p-5 sm:p-8">
               <div className="flex items-center justify-between text-xs text-[#FEFFEB]/80">
-                <span>Active Member Wallet</span>
+                <span className="inline-flex items-center gap-2">
+                  <CreditCardLogo size={24} />
+                  <span>Active Member Wallet</span>
+                </span>
                 <span className="font-mono-tabular text-[#FEFFEB]">
                   ID {member?.enrolmentId ?? '2601040003'}
                 </span>

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
+  animate,
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -211,10 +213,11 @@ export function MarketplaceSection({
 
   const [rowLayout, setRowLayout] = useState<'2-row' | '1-row'>('2-row');
   const galleryRef = useRef<HTMLDivElement>(null);
-  const railRef = useRef<HTMLDivElement>(null);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const trackX = useMotionValue(0);
+  const [translateX, setTranslateX] = useState(0);
+  const [maxOffset, setMaxOffset] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: galleryRef,
@@ -225,8 +228,8 @@ export function MarketplaceSection({
     damping: 26,
     mass: 0.7,
   });
-  const row1ParallaxX = useTransform(smoothScroll, [0, 1], [22, -22]);
-  const row2ParallaxX = useTransform(smoothScroll, [0, 1], [-22, 22]);
+  const row1ParallaxX = useTransform(smoothScroll, [0, 1], [18, -18]);
+  const row2ParallaxX = useTransform(smoothScroll, [0, 1], [-18, 18]);
 
   const effectiveTwoRows = rowLayout === '2-row' && offers.length > 4;
 
@@ -243,36 +246,50 @@ export function MarketplaceSection({
     return { topRowOffers: top, bottomRowOffers: bottom };
   }, [offers, effectiveTwoRows]);
 
-  const syncScrollMetrics = () => {
-    const el = railRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll <= 2) {
-      setScrollProgress(1);
-      setCanScrollLeft(false);
-      setCanScrollRight(false);
-      return;
-    }
-    const ratio = Math.min(1, Math.max(0, el.scrollLeft / maxScroll));
-    setScrollProgress(ratio);
-    setCanScrollLeft(el.scrollLeft > 8);
-    setCanScrollRight(el.scrollLeft < maxScroll - 8);
-  };
+  useEffect(() => {
+    setTranslateX(0);
+  }, [search, category, level, sort, rowLayout]);
 
   useEffect(() => {
-    syncScrollMetrics();
-    window.addEventListener('resize', syncScrollMetrics);
-    return () => window.removeEventListener('resize', syncScrollMetrics);
+    const measure = () => {
+      if (!viewportRef.current || !trackRef.current) return;
+      const max = Math.max(0, trackRef.current.scrollWidth - viewportRef.current.clientWidth);
+      setMaxOffset(max);
+      setTranslateX((prev) => Math.min(prev, max));
+    };
+    measure();
+    const raf = window.requestAnimationFrame(measure);
+    window.addEventListener('resize', measure);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener('resize', measure);
+    };
   }, [offers.length, rowLayout]);
 
-  const scrollRailBy = (direction: 'left' | 'right') => {
-    const el = railRef.current;
-    if (!el) return;
-    const step = Math.max(320, Math.round(el.clientWidth * 0.75));
-    el.scrollBy({
-      left: direction === 'right' ? step : -step,
-      behavior: prefersReduced ? 'auto' : 'smooth',
+  useEffect(() => {
+    if (prefersReduced) {
+      trackX.set(-translateX);
+      return;
+    }
+    const ctrl = animate(trackX, -translateX, {
+      duration: 0.5,
+      ease: EDITORIAL_EASE,
     });
+    return () => ctrl.stop();
+  }, [translateX, prefersReduced, trackX]);
+
+  const canScrollLeft = translateX > 4;
+  const canScrollRight = translateX < maxOffset - 4;
+  const scrollProgress = maxOffset > 0 ? translateX / maxOffset : 1;
+
+  const scrollRailBy = (direction: 'left' | 'right') => {
+    const viewportW = viewportRef.current?.clientWidth ?? 720;
+    const step = Math.max(300, Math.round(viewportW * 0.72));
+    setTranslateX((prev) =>
+      direction === 'right'
+        ? Math.min(maxOffset, prev + step)
+        : Math.max(0, prev - step)
+    );
   };
 
   return (
@@ -468,7 +485,7 @@ export function MarketplaceSection({
           </div>
         </ScrollReveal>
 
-        {/* Horizontal 1-Row / 2-Row Scroll-Animated Offers Gallery */}
+        {/* Horizontal 1-Row / 2-Row Scroll-Animated Gallery (Zero Nested Scroll Trap) */}
         <div ref={galleryRef} className="mt-10">
           {isLoading ? (
             <div className="flex gap-6 overflow-hidden">
@@ -546,13 +563,30 @@ export function MarketplaceSection({
                 </div>
               </div>
 
-              {/* Scrollable 1-Row or 2-Row Track with Scroll-Linked Opposing Parallax */}
+              {/* Scroll-Safe Clip Viewport + GPU Translated 1-Row or 2-Row Track */}
               <div
-                ref={railRef}
-                onScroll={syncScrollMetrics}
-                className="overflow-x-auto snap-x snap-mandatory wispr-scrollbar-hide pb-3 -mx-1 px-1"
+                ref={viewportRef}
+                onWheel={(e) => {
+                  if (maxOffset <= 0) return;
+                  if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+                    setTranslateX((prev) => Math.min(maxOffset, Math.max(0, prev + e.deltaX)));
+                  }
+                }}
+                className="overflow-x-clip py-2 -mx-1 px-1 touch-pan-y"
               >
-                <div className="space-y-6 w-max min-w-full">
+                <motion.div
+                  ref={trackRef}
+                  style={{ x: trackX }}
+                  drag={maxOffset > 0 && !prefersReduced ? 'x' : false}
+                  dragDirectionLock
+                  dragConstraints={{ left: -maxOffset, right: 0 }}
+                  dragElastic={0.08}
+                  onDragEnd={() => {
+                    const next = Math.min(maxOffset, Math.max(0, -trackX.get()));
+                    setTranslateX(next);
+                  }}
+                  className="space-y-6 w-max min-w-full cursor-grab active:cursor-grabbing"
+                >
                   <motion.div
                     style={prefersReduced ? undefined : { x: row1ParallaxX }}
                     className="flex gap-5 sm:gap-6 will-change-transform"
@@ -590,14 +624,32 @@ export function MarketplaceSection({
                       </AnimatePresence>
                     </motion.div>
                   )}
-                </div>
+                </motion.div>
               </div>
 
-              {/* Horizontal Scroll Track Progress Indicator */}
-              <div className="h-1.5 w-full rounded-full bg-[#DCEBE8] overflow-hidden">
+              {/* Interactive Horizontal Progress Scrubber */}
+              <div
+                role="slider"
+                aria-label="Marketplace horizontal scroll position"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(scrollProgress * 100)}
+                tabIndex={0}
+                onClick={(e) => {
+                  if (maxOffset <= 0) return;
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                  setTranslateX(Math.round(ratio * maxOffset));
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') scrollRailBy('right');
+                  if (e.key === 'ArrowLeft') scrollRailBy('left');
+                }}
+                className="h-2 w-full rounded-full bg-[#DCEBE8] overflow-hidden cursor-pointer"
+              >
                 <motion.div
                   animate={{ width: `${Math.max(18, Math.round(scrollProgress * 100))}%` }}
-                  transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                  transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
                   className="h-full rounded-full bg-gradient-to-r from-[#075B68] to-[#75A9AA]"
                 />
               </div>

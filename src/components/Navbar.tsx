@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Check, ChevronDown, Menu, RotateCcw, X } from 'lucide-react';
 import type { Member } from '../types/skillswap.ts';
+import { CreditCardLogo } from './ui/CreditCardLogo.tsx';
 import { MemberAvatar } from './ui/MemberAvatar.tsx';
 import { SkillSwapLogo } from './ui/SkillSwapLogo.tsx';
 import { EDITORIAL_EASE, SPRING_SNAPPY } from '../lib/motionConfig.ts';
@@ -115,7 +116,7 @@ export function Navbar({
             })}
           </nav>
 
-          {/* Zone 3: Minimal Member Switcher + Mobile Menu Trigger */}
+          {/* Zone 3: Credit Card Wallet Switcher + Mobile Menu Trigger */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0" ref={switcherRef}>
             <div className="relative">
               <motion.button
@@ -126,21 +127,12 @@ export function Navbar({
                 onClick={() => setSwitcherOpen((v) => !v)}
                 aria-expanded={switcherOpen}
                 aria-haspopup="listbox"
-                className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white hover:bg-[#DCEBE8]/65 border border-[#BFD5D3] text-[#172B30] text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075B68]"
+                aria-label={activeMember ? `Active member ${activeMember.name}, ${activeMember.credits} credits` : 'Switch member wallet'}
+                className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#DCEBE8]/65 border border-[#BFD5D3] text-[#172B30] text-xs sm:text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#075B68]"
               >
-                {activeMember && (
-                  <MemberAvatar
-                    name={activeMember.name}
-                    avatarUrl={activeMember.avatarUrl}
-                    size="sm"
-                    theme="light"
-                  />
-                )}
-                <span className="hidden md:inline max-w-[120px] truncate">
-                  {activeMember?.name ?? 'Select Member'}
-                </span>
-                <span className="font-mono-tabular text-[11px] sm:text-xs font-medium text-[#075B68]">
-                  {activeMember ? `${activeMember.credits} CR` : ''}
+                <CreditCardLogo size={26} />
+                <span className="font-mono-tabular text-xs sm:text-sm font-semibold text-[#075B68]">
+                  {activeMember ? `${activeMember.credits} CR` : 'Wallet'}
                 </span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 text-[#75A9AA] transition-transform duration-200 ${
